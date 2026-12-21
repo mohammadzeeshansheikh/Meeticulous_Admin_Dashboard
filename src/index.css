@@ -1,0 +1,741 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Core Meeticulous Brand Tokens */
+  --color-mt-maroon: #960d32;
+  --color-mt-maroon-dark: #7a0a28;
+  --color-mt-rose: #e0506f;
+  --color-mt-pink: #ff9fb0;
+  --color-mt-blush: #ffe4ea;
+  --color-mt-cream: #fbf5f3;
+  --color-mt-ink: #2b0a14;
+  --color-mt-marigold: #f6c35a;
+
+  /* Ramps */
+  --color-maroon-50: #fdf2f4;
+  --color-maroon-100: #fbe3e8;
+  --color-maroon-200: #f5c2cd;
+  --color-maroon-300: #eb93a6;
+  --color-maroon-400: #d65a79;
+  --color-maroon-500: #b8224c;
+  --color-maroon-600: #960d32;
+  --color-maroon-700: #7a0a28;
+  --color-maroon-800: #5c0820;
+  --color-maroon-900: #3d0516;
+
+  --color-pink-100: #ffe4ea;
+  --color-pink-300: #ff9fb0;
+  --color-pink-400: #f4728b;
+
+  --color-rose-400: #e86b86;
+  --color-rose-500: #e0506f;
+
+  --color-marigold-100: #fef6e2;
+  --color-marigold-400: #f6c35a;
+
+  --color-neutral-50: #fbf5f3;
+  --color-neutral-100: #f5ecea;
+  --color-neutral-200: #ebdcd9;
+  --color-neutral-300: #d9c4c0;
+  --color-neutral-400: #b39a96;
+  --color-neutral-500: #8c716d;
+  --color-neutral-600: #6b524f;
+  --color-neutral-700: #4d3634;
+  --color-neutral-800: #34201f;
+  --color-neutral-900: #2b0a14;
+}
+
+:root {
+  --bg-cream: #fbf5f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5ecea;
+  --bg-blush: #ffe4ea;
+  --bg-maroon: #960d32;
+  --bg-maroon-deep: #3d0516;
+
+  --fg-1: #2b0a14;
+  --fg-2: #6b524f;
+  --fg-3: #8c716d;
+  --fg-brand: #960d32;
+  --fg-on-brand: #ffffff;
+  --fg-on-brand-2: #ff9fb0;
+
+  --border-subtle: #ebdcd9;
+  --border-brand: #f5c2cd;
+
+  --action-primary: #960d32;
+  --action-primary-hover: #7a0a28;
+
+  /* Status Semantics */
+  --status-booked-bg: #ffe4ea;
+  --status-booked: #ff9fb0;
+  --status-open: #f6c35a;
+  --status-busy: #ebdcd9;
+  --ring-selected: #e0506f;
+
+  --adm-border: var(--border-subtle);
+  --adm-text-1: var(--fg-1);
+  --spectrum-chart-surface: var(--bg-surface);
+}
+
+.dark {
+  --bg-cream: #1b070d;
+  --bg-surface: #240b13;
+  --bg-subtle: #2f0c17;
+  --bg-blush: #3d0516;
+  --bg-maroon: #960d32;
+  --bg-maroon-deep: #3d0516;
+
+  --fg-1: #fbf5f3;
+  --fg-2: #d9c4c0;
+  --fg-3: #b39a96;
+  --fg-brand: #ff9fb0;
+  --fg-on-brand: #ffffff;
+  --fg-on-brand-2: #ff9fb0;
+
+  --border-subtle: #4d202b;
+  --border-brand: #7a0a28;
+
+  --status-booked-bg: #5c0820;
+  --status-booked: #ff9fb0;
+  --status-open: #f6c35a;
+  --status-busy: #3a121f;
+  --ring-selected: #e0506f;
+
+  --adm-border: var(--border-subtle);
+  --adm-text-1: var(--fg-1);
+  --spectrum-chart-surface: var(--bg-surface);
+}
+
+.adm-header {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--adm-border);
+  color: var(--adm-text-1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg-cream);
+    color: var(--fg-1);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-cream);
+    color: var(--fg-1);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Refined keyboard focus ring across the whole app */
+  :is(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--ring-selected);
+    outline-offset: 2px;
+  }
+
+  /* Subtle custom scrollbars tuned for light & dark themes */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(140, 113, 109, 0.35) transparent;
+  }
+  .dark * {
+    scrollbar-color: rgba(217, 196, 192, 0.25) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(140, 113, 109, 0.32);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(150, 13, 50, 0.52);
+  }
+  .dark *::-webkit-scrollbar-thumb {
+    background-color: rgba(217, 196, 192, 0.24);
+  }
+  .dark *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(224, 80, 111, 0.55);
+  }
+}
+
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 159, 176, 0.45);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes irisPageReveal {
+  0% {
+    clip-path: circle(0px at var(--iris-x, 50%) var(--iris-y, 35%));
+    opacity: 0.72;
+  }
+  100% {
+    clip-path: circle(var(--iris-r, 150%) at var(--iris-x, 50%) var(--iris-y, 35%));
+    opacity: 1;
+  }
+}
+
+@keyframes irisRingPulse {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.85;
+    border-width: 3px;
+  }
+  60% {
+    opacity: 0.45;
+    border-width: 2px;
+  }
+  100% {
+    width: calc(var(--iris-r, 1200px) * 2);
+    height: calc(var(--iris-r, 1200px) * 2);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.iris-reveal {
+  animation: irisPageReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: clip-path, opacity;
+}
+
+.iris-ring {
+  position: absolute;
+  left: var(--iris-x, 50%);
+  top: var(--iris-y, 35%);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: rgba(150, 13, 50, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(224, 80, 111, 0.22),
+    0 0 36px rgba(150, 13, 50, 0.14);
+  pointer-events: none;
+  animation: irisRingPulse 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: width, height, opacity;
+}
+
+.dark .iris-ring {
+  border-color: rgba(224, 80, 111, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(255, 159, 176, 0.25),
+    0 0 42px rgba(224, 80, 111, 0.2);
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-detail-backdrop {
+  animation: modalBackdropIn 180ms ease-out forwards;
+}
+
+.card-detail-modal {
+  animation: modalPopIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes barGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-grow-x {
+  transform-origin: left center;
+  animation: barGrowX 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes areaRiseFromZero {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lineDrawReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.chart-area-rise {
+  transform-origin: center 90%;
+  animation: areaRiseFromZero 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chart-line-reveal {
+  animation: lineDrawReveal 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dotPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.chart-dot-pop {
+  animation: dotPopIn 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* =========================================================================
+   App-Wide Motion System — Sections, Cards, Tables, Drawers, Menus & Chrome
+   ========================================================================= */
+
+@keyframes sectionRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rowSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.6;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sidebarSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cmdPaletteIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdownPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tooltipPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-6px, -50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1);
+  }
+}
+
+@keyframes breadcrumbSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menuListIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes iconSpinPop {
+  from {
+    opacity: 0.3;
+    transform: rotate(-45deg) scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.7);
+  }
+  65% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Smooth theme crossfade on surface shell */
+.theme-transition {
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+}
+
+/* Route-level staggered choreography (non-destructive: backwards fill only) */
+.page-motion > div > * {
+  animation: sectionRiseIn 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.page-motion > div > *:nth-child(1) { animation-delay: 20ms; }
+.page-motion > div > *:nth-child(2) { animation-delay: 75ms; }
+.page-motion > div > *:nth-child(3) { animation-delay: 130ms; }
+.page-motion > div > *:nth-child(4) { animation-delay: 185ms; }
+.page-motion > div > *:nth-child(5) { animation-delay: 240ms; }
+.page-motion > div > *:nth-child(6) { animation-delay: 295ms; }
+.page-motion > div > *:nth-child(n+7) { animation-delay: 340ms; }
+
+/* Card stagger inside grid sections */
+.page-motion > div > .grid > * {
+  animation: cardRiseIn 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.page-motion > div > .grid > *:nth-child(1) { animation-delay: 60ms; }
+.page-motion > div > .grid > *:nth-child(2) { animation-delay: 110ms; }
+.page-motion > div > .grid > *:nth-child(3) { animation-delay: 160ms; }
+.page-motion > div > .grid > *:nth-child(4) { animation-delay: 210ms; }
+.page-motion > div > .grid > *:nth-child(5) { animation-delay: 255ms; }
+.page-motion > div > .grid > *:nth-child(6) { animation-delay: 295ms; }
+.page-motion > div > .grid > *:nth-child(n+7) { animation-delay: 330ms; }
+
+/* Table rows gently glide in */
+.page-motion tbody > tr {
+  animation: rowSlideIn 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: background-color 180ms ease;
+}
+.page-motion tbody > tr:nth-child(1) { animation-delay: 80ms; }
+.page-motion tbody > tr:nth-child(2) { animation-delay: 115ms; }
+.page-motion tbody > tr:nth-child(3) { animation-delay: 150ms; }
+.page-motion tbody > tr:nth-child(4) { animation-delay: 185ms; }
+.page-motion tbody > tr:nth-child(5) { animation-delay: 220ms; }
+.page-motion tbody > tr:nth-child(6) { animation-delay: 250ms; }
+.page-motion tbody > tr:nth-child(7) { animation-delay: 280ms; }
+.page-motion tbody > tr:nth-child(8) { animation-delay: 310ms; }
+.page-motion tbody > tr:nth-child(n+9) { animation-delay: 335ms; }
+
+/* Subtle tactile hover lift on interactive & summary KPI cards (no expanding detail popup) */
+.page-motion div[role="button"],
+.page-motion > div > .grid > button,
+.page-motion > div > .grid > div.rounded-xl.border:not(:has(input, select, textarea, table, button)),
+.page-motion > div > section > .grid > div.rounded-xl.border:not(:has(input, select, textarea, table, button)),
+.page-motion .stat-card-hover {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease;
+}
+.page-motion div[role="button"]:hover,
+.page-motion > div > .grid > button:hover,
+.page-motion > div > .grid > div.rounded-xl.border:not(:has(input, select, textarea, table, button)):hover,
+.page-motion > div > section > .grid > div.rounded-xl.border:not(:has(input, select, textarea, table, button)):hover,
+.page-motion .stat-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(150, 13, 50, 0.65);
+  box-shadow: 0 8px 22px -12px rgba(43, 10, 20, 0.24);
+}
+.dark .page-motion div[role="button"]:hover,
+.dark .page-motion > div > .grid > button:hover,
+.dark .page-motion > div > .grid > div.rounded-xl.border:not(:has(input, select, textarea, table, button)):hover,
+.dark .page-motion > div > section > .grid > div.rounded-xl.border:not(:has(input, select, textarea, table, button)):hover,
+.dark .page-motion .stat-card-hover:hover {
+  border-color: rgba(255, 159, 176, 0.6);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.58);
+}
+.page-motion div[role="button"]:active,
+.page-motion > div > .grid > button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Consistent subtle hover highlight on all data table rows */
+.page-motion tbody > tr:not(:has(td[colspan])):hover {
+  background-color: rgba(253, 242, 244, 0.6);
+}
+.dark .page-motion tbody > tr:not(:has(td[colspan])):hover {
+  background-color: rgba(61, 5, 22, 0.45);
+}
+
+/* Smooth transitions for all standard action buttons inside pages */
+.page-motion button {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Overlays, Drawers, Dropdowns & Navigation Utilities */
+.overlay-backdrop-in {
+  animation: modalBackdropIn 200ms ease-out backwards;
+}
+
+.drawer-slide-in {
+  animation: drawerSlideIn 290ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: transform, opacity;
+}
+
+.sidebar-slide-in {
+  animation: sidebarSlideIn 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: transform;
+}
+
+.cmd-palette-in {
+  animation: cmdPaletteIn 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: transform, opacity;
+}
+
+.cmd-row-in {
+  animation: rowSlideIn 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.dropdown-pop-in {
+  transform-origin: top right;
+  animation: dropdownPopIn 180ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.tooltip-pop-in {
+  animation: tooltipPopIn 150ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.breadcrumb-swap {
+  animation: breadcrumbSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.menu-list-in > * {
+  animation: menuListIn 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.menu-list-in > *:nth-child(1) { animation-delay: 15ms; }
+.menu-list-in > *:nth-child(2) { animation-delay: 35ms; }
+.menu-list-in > *:nth-child(3) { animation-delay: 55ms; }
+.menu-list-in > *:nth-child(4) { animation-delay: 75ms; }
+.menu-list-in > *:nth-child(5) { animation-delay: 95ms; }
+.menu-list-in > *:nth-child(6) { animation-delay: 115ms; }
+.menu-list-in > *:nth-child(7) { animation-delay: 135ms; }
+.menu-list-in > *:nth-child(n+8) { animation-delay: 155ms; }
+
+.icon-spin-pop {
+  display: inline-flex;
+  animation: iconSpinPop 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.badge-pop {
+  animation: badgePop 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Stagger content inside the centered CardDetailModal */
+.modal-body-stagger > * {
+  animation: sectionRiseIn 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.modal-body-stagger > *:nth-child(1) { animation-delay: 40ms; }
+.modal-body-stagger > *:nth-child(2) { animation-delay: 85ms; }
+.modal-body-stagger > *:nth-child(3) { animation-delay: 130ms; }
+.modal-body-stagger > *:nth-child(4) { animation-delay: 175ms; }
+.modal-body-stagger > *:nth-child(5) { animation-delay: 220ms; }
+
+/* Smooth brand-matched shimmer skeleton loading */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f2e6e3 20%,
+    #fcf7f5 50%,
+    #f2e6e3 80%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.35s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    #310e19 20%,
+    #491727 50%,
+    #310e19 80%
+  );
+  background-size: 200% 100%;
+}
+
+.skeleton-reveal {
+  animation: sectionRiseIn 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Stacked toast notification effects */
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) translateX(12px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) translateX(0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(28px) scale(0.95);
+  }
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-card-in {
+  animation: toastIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.toast-card-out {
+  animation: toastOut 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.toast-progress {
+  transform-origin: left center;
+  animation-name: toastProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.toast-card:hover .toast-progress {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
