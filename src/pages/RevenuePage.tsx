@@ -125,22 +125,24 @@ export function RevenuePage() {
           className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] hover:border-[#960d32] p-4 flex flex-col justify-between cursor-pointer transition-colors"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#7a0a28] dark:text-[#ff9fb0] inline-flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-[#fdf2f4] dark:bg-[#3d0516] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
-                  <FiIcon name="indian-rupee-sign" size="xs" />
-                </span>
-                <span>Gross Revenue</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#7a0a28] dark:text-[#ff9fb0]">
+                Gross Revenue
               </span>
               <span className="text-[11px] font-mono font-semibold text-[#17603c] dark:text-[#86efac] tabular-nums">
                 Total {rangeStats.platformRevenue}
               </span>
             </div>
-            <div className="mt-1.5 flex items-baseline justify-between">
-              <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
-                <AnimatedNumber value={rangeStats.grossRevenue} />
-              </span>
-              <span className="text-[11px] text-[#6b524f] dark:text-[#d9c4c0]">
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-lg bg-[#fdf2f4] dark:bg-[#3d0516] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                  <FiIcon name="indian-rupee-sign" size="xs" />
+                </span>
+                <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                  <AnimatedNumber value={rangeStats.grossRevenue} />
+                </span>
+              </div>
+              <span className="text-[11px] text-[#6b524f] dark:text-[#d9c4c0] shrink-0">
                 89% net fee · 11% tax
               </span>
             </div>
@@ -208,19 +210,21 @@ export function RevenuePage() {
           className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] hover:border-[#960d32] p-4 flex flex-col justify-between cursor-pointer transition-colors"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0] inline-flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-[#fbf5f3] dark:bg-[#1b070d] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
-                  <FiIcon name="coins" size="xs" />
-                </span>
-                <span>Avg Revenue / Host</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0]">
+                Avg Revenue / Host
               </span>
               <span className="text-[11px] font-mono text-[#6b524f] dark:text-[#b39a96] tabular-nums">
                 13 hosts
               </span>
             </div>
-            <div className="mt-1.5 font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
-              <AnimatedNumber value="₹0" />
+            <div className="mt-2 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#fbf5f3] dark:bg-[#1b070d] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                <FiIcon name="coins" size="xs" />
+              </span>
+              <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                <AnimatedNumber value="₹0" />
+              </span>
             </div>
             <p className="text-[11px] text-[#8c716d] dark:text-[#b39a96] mt-1">
               Unit economics across active creators &amp; guests
@@ -277,19 +281,21 @@ export function RevenuePage() {
           className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] hover:border-[#960d32] p-4 flex flex-col justify-between cursor-pointer transition-colors"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0] inline-flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-[#fbf5f3] dark:bg-[#1b070d] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
-                  <FiIcon name="chart-line-up" size="xs" />
-                </span>
-                <span>LTV / Registered User</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0]">
+                LTV / Registered User
               </span>
               <span className="text-[11px] font-mono text-[#6b524f] dark:text-[#b39a96] tabular-nums">
                 10 users
               </span>
             </div>
-            <div className="mt-1.5 font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
-              <AnimatedNumber value="₹0" />
+            <div className="mt-2 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#fbf5f3] dark:bg-[#1b070d] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                <FiIcon name="chart-line-up" size="xs" />
+              </span>
+              <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                <AnimatedNumber value="₹0" />
+              </span>
             </div>
           </div>
 

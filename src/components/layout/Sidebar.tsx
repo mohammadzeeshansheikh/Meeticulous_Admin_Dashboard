@@ -8,31 +8,39 @@ type MenuGroupId =
   | 'root'
   | 'home'
   | 'operations'
+  | 'operations-search'
   | 'people'
   | 'people-hosts'
   | 'people-kyc'
   | 'money'
   | 'money-payments'
+  | 'money-gst'
   | 'money-monetization'
   | 'sales'
   | 'sales-cold-calling'
   | 'marketing'
   | 'marketing-campaigns'
   | 'marketing-messaging'
+  | 'seo'
+  | 'content'
+  | 'content-community'
   | 'support'
   | 'system'
   | 'system-security';
 
 function resolveMenuForPath(pathname: string): MenuGroupId {
+  if (pathname.startsWith('/operations/search')) return 'operations-search';
   if (pathname.startsWith('/operations')) return 'operations';
   if (pathname.startsWith('/people/hosts')) return 'people-hosts';
   if (pathname.startsWith('/people/kyc')) return 'people-kyc';
   if (pathname.startsWith('/people')) return 'people';
+  if (pathname.startsWith('/money/gst')) return 'money-gst';
   if (pathname.startsWith('/money/plans')) return 'money-monetization';
   if (pathname.startsWith('/money')) return 'money-payments';
   if (pathname.startsWith('/sales/cold-calling')) return 'sales-cold-calling';
   if (pathname.startsWith('/sales')) return 'sales';
   if (
+    pathname.startsWith('/marketing/campaigns') ||
     pathname.startsWith('/marketing/cold-sequences') ||
     pathname.startsWith('/marketing/lifecycle-sequences') ||
     pathname.startsWith('/marketing/templates')
@@ -45,8 +53,16 @@ function resolveMenuForPath(pathname: string): MenuGroupId {
   ) {
     return 'marketing-messaging';
   }
+  if (pathname.startsWith('/seo')) return 'seo';
+  if (pathname.startsWith('/content')) return 'content-community';
   if (pathname.startsWith('/support')) return 'support';
-  if (pathname.startsWith('/system/audit')) return 'system-security';
+  if (
+    pathname.startsWith('/system/audit') ||
+    pathname.startsWith('/system/blocked-ips') ||
+    pathname.startsWith('/system/reserved')
+  ) {
+    return 'system-security';
+  }
   if (pathname.startsWith('/system')) return 'system';
   return 'home';
 }
@@ -128,14 +144,9 @@ export function Sidebar() {
         },
         { type: 'submenu', target: 'money', label: 'Money', icon: 'indian-rupee-sign' },
         { type: 'submenu', target: 'sales', label: 'Sales', icon: 'chart-line-up' },
-        {
-          type: 'submenu',
-          target: 'marketing',
-          label: 'Marketing',
-          icon: 'envelope',
-          meta: pendingTotal > 0 ? '!' : undefined,
-          metaTone: 'danger',
-        },
+        { type: 'submenu', target: 'marketing', label: 'Marketing', icon: 'envelope', meta: pendingTotal > 0 ? '!' : undefined, metaTone: 'danger' },
+        { type: 'submenu', target: 'seo', label: 'SEO & GEO', icon: 'search' },
+        { type: 'submenu', target: 'content', label: 'Content', icon: 'pencil' },
         { type: 'submenu', target: 'support', label: 'Support', icon: 'comment' },
         { type: 'submenu', target: 'system', label: 'System', icon: 'settings-sliders' },
       ],
@@ -172,6 +183,7 @@ export function Sidebar() {
         },
         { type: 'link', to: '/marketing', label: 'Marketing Insights', icon: 'chart-histogram' },
         { type: 'link', to: '/activation', label: 'Host Activation', icon: 'growth-chart-invest' },
+        { type: 'link', to: '/features', label: 'Feature Status', icon: 'sparkles' },
       ],
     },
     operations: {
@@ -181,6 +193,20 @@ export function Sidebar() {
         { type: 'link', to: '/operations/bookings', label: 'Bookings', icon: 'calendar' },
         { type: 'link', to: '/operations/services', label: 'Services', icon: 'layers' },
         { type: 'link', to: '/operations/categories', label: 'Service Categories', icon: 'tags' },
+        { type: 'link', to: '/operations/professions', label: 'Professions', icon: 'id-badge' },
+        { type: 'submenu', target: 'operations-search', label: 'Guest Search', icon: 'search' },
+      ],
+    },
+    'operations-search': {
+      title: 'Guest Search',
+      parent: 'operations',
+      items: [
+        { type: 'link', to: '/operations/search', label: 'Overview', icon: 'apps', end: true },
+        { type: 'link', to: '/operations/search/queries', label: 'Searches', icon: 'search' },
+        { type: 'link', to: '/operations/search/listings', label: 'Listings', icon: 'layers' },
+        { type: 'link', to: '/operations/search/try', label: 'Try a Search', icon: 'sparkles' },
+        { type: 'link', to: '/operations/search/pins', label: 'Pins', icon: 'bookmark' },
+        { type: 'link', to: '/operations/search/hidden', label: 'Hidden', icon: 'eye-crossed' },
       ],
     },
     people: {
@@ -198,6 +224,7 @@ export function Sidebar() {
         { type: 'submenu', target: 'people-kyc', label: 'KYC', icon: 'shield-check' },
         { type: 'link', to: '/people/host-360', label: 'Host Profiles', icon: 'user-check' },
         { type: 'link', to: '/people/guest-360', label: 'Guest Profiles', icon: 'users' },
+        { type: 'link', to: '/people/staff', label: 'Staff & Roles', icon: 'shield-check' },
       ],
     },
     'people-hosts': {
@@ -231,6 +258,7 @@ export function Sidebar() {
       parent: 'root',
       items: [
         { type: 'submenu', target: 'money-payments', label: 'Payments', icon: 'wallet' },
+        { type: 'submenu', target: 'money-gst', label: 'GST', icon: 'receipt' },
         { type: 'submenu', target: 'money-monetization', label: 'Monetization', icon: 'credit-card' },
       ],
     },
@@ -242,6 +270,22 @@ export function Sidebar() {
         { type: 'link', to: '/money/payouts', label: 'Payouts', icon: 'wallet' },
         { type: 'link', to: '/money/ledger', label: 'Ledger', icon: 'book-open-cover' },
         { type: 'link', to: '/money/journal', label: 'Journal', icon: 'document' },
+      ],
+    },
+    'money-gst': {
+      title: 'GST',
+      parent: 'money',
+      items: [
+        { type: 'link', to: '/money/gst', label: 'Overview', icon: 'apps', end: true },
+        { type: 'link', to: '/money/gst/issues', label: 'Action Center', icon: 'triangle-warning' },
+        { type: 'link', to: '/money/gst/settings', label: 'Settings', icon: 'settings' },
+        { type: 'link', to: '/money/gst/returns', label: 'Returns', icon: 'calendar' },
+        { type: 'link', to: '/money/gst/reconciliation', label: 'Reconciliation', icon: 'check' },
+        { type: 'link', to: '/money/gst/itc', label: 'ITC', icon: 'indian-rupee-sign' },
+        { type: 'link', to: '/money/gst/invoices', label: 'Invoices', icon: 'receipt' },
+        { type: 'link', to: '/money/gst/transactions', label: 'Transactions', icon: 'document' },
+        { type: 'link', to: '/money/gst/reports', label: 'Reports', icon: 'chart-histogram' },
+        { type: 'link', to: '/money/gst/exports', label: 'CA Exports', icon: 'download' },
       ],
     },
     'money-monetization': {
@@ -295,6 +339,7 @@ export function Sidebar() {
       title: 'Campaigns',
       parent: 'marketing',
       items: [
+        { type: 'link', to: '/marketing/campaigns', label: 'Campaigns', icon: 'paper-plane' },
         { type: 'link', to: '/marketing/cold-sequences', label: 'Cold Sequences', icon: 'envelope' },
         { type: 'link', to: '/marketing/lifecycle-sequences', label: 'Lifecycle Sequences', icon: 'chart-line-up' },
         { type: 'link', to: '/marketing/templates', label: 'Templates', icon: 'document' },
@@ -313,6 +358,39 @@ export function Sidebar() {
           metaTone: 'danger',
         },
         { type: 'link', to: '/marketing/badges', label: 'Badges', icon: 'award' },
+      ],
+    },
+    seo: {
+      title: 'SEO & GEO',
+      parent: 'root',
+      items: [
+        { type: 'link', to: '/seo', label: 'Dashboard', icon: 'apps', end: true },
+        { type: 'link', to: '/seo/services', label: 'Services', icon: 'layers' },
+        { type: 'link', to: '/seo/profiles', label: 'Profiles', icon: 'users' },
+        { type: 'link', to: '/seo/products', label: 'Products', icon: 'tags' },
+        { type: 'link', to: '/seo/courses', label: 'Courses', icon: 'book-open-cover' },
+        { type: 'link', to: '/seo/memberships', label: 'Memberships', icon: 'award' },
+        { type: 'link', to: '/seo/blogs', label: 'Blog', icon: 'document' },
+        { type: 'link', to: '/seo/pages', label: 'Pages', icon: 'folder' },
+        { type: 'link', to: '/seo/network', label: 'Link Network', icon: 'chart-line-up' },
+        { type: 'link', to: '/seo/issues', label: 'Issues', icon: 'triangle-warning' },
+        { type: 'link', to: '/seo/fixes', label: 'Fixes', icon: 'sparkles' },
+        { type: 'link', to: '/seo/search-console', label: 'Search Console', icon: 'search' },
+      ],
+    },
+    content: {
+      title: 'Content',
+      parent: 'root',
+      items: [
+        { type: 'submenu', target: 'content-community', label: 'Community', icon: 'comment' },
+      ],
+    },
+    'content-community': {
+      title: 'Community',
+      parent: 'content',
+      items: [
+        { type: 'link', to: '/content/testimonials', label: 'Testimonials', icon: 'star' },
+        { type: 'link', to: '/content/blogs', label: 'Blog Comments', icon: 'comment' },
       ],
     },
     support: {
@@ -339,6 +417,8 @@ export function Sidebar() {
       title: 'Security',
       parent: 'system',
       items: [
+        { type: 'link', to: '/system/blocked-ips', label: 'Blocked IPs', icon: 'ban' },
+        { type: 'link', to: '/system/reserved', label: 'Reserved Slugs', icon: 'lock' },
         { type: 'link', to: '/system/audit', label: 'Audit Logs', icon: 'document' },
       ],
     },
@@ -486,8 +566,7 @@ export function Sidebar() {
 
       {/* Primary Navigation */}
       <nav
-        key={`${menu}-${collapsed ? 'c' : 'e'}`}
-        className={`menu-list-in sidebar-scroll flex-1 py-1 space-y-1 text-[13px] overflow-y-auto overflow-x-hidden ${
+        className={`sidebar-scroll flex-1 py-1 space-y-1 text-[13px] overflow-y-auto overflow-x-hidden ${
           collapsed ? 'px-2 flex flex-col items-center' : 'px-2.5 space-y-0.5'
         }`}
         aria-label="Primary Admin Navigation"

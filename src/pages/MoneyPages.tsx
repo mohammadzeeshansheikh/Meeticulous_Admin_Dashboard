@@ -437,10 +437,10 @@ export function PayoutsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         <KpiStatCard
           label="Pending Requests"
-          value="₹0.00"
+          value="₹13,570.00"
           icon="clock"
           tone="brand"
-          trend="0 pending"
+          trend="2 pending"
           trendDirection="neutral"
           trendLabel="awaiting review"
           sparkline="flat"
@@ -507,17 +507,85 @@ export function PayoutsPage() {
         </span>
       </div>
 
-      <section className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] py-16 px-4 text-center space-y-2">
-        <div className="mx-auto w-10 h-10 rounded-full bg-[#ffe4ea] dark:bg-[#5c0820] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center">
-          <FiIcon name="wallet" size="lg" />
-        </div>
-        <div className="text-sm font-semibold text-[#2b0a14] dark:text-white">
-          No payout requests {tab !== 'All' ? `in ${tab}` : ''}
-        </div>
-        <p className="text-xs text-[#6b524f] dark:text-[#b39a96]">
-          Host disbursement requests will queue here for approval and Razorpay transfer.
-        </p>
-      </section>
+      {(() => {
+        const PAYOUT_ROWS: Array<{
+          id: string;
+          host: string;
+          method: string;
+          requested: string;
+          amount: string;
+          status: 'Pending' | 'Approved' | 'Paid' | 'Rejected';
+        }> = [
+          { id: 'PO-2026-101', host: 'Aastha Nikhare', method: 'Razorpay IMPS · •••• 4412', requested: '21 Dec 2026', amount: '₹8,450.00', status: 'Pending' },
+          { id: 'PO-2026-102', host: 'Diksha Karpe', method: 'Razorpay NEFT · •••• 8891', requested: '20 Dec 2026', amount: '₹5,120.00', status: 'Pending' },
+          { id: 'PO-2026-103', host: 'Shruti Hinge', method: 'Razorpay IMPS · •••• 3104', requested: '19 Dec 2026', amount: '₹3,980.00', status: 'Approved' },
+          { id: 'PO-2026-104', host: 'Shubham Datarkar', method: 'Razorpay NEFT · •••• 2219', requested: '15 Dec 2026', amount: '₹12,600.00', status: 'Paid' },
+          { id: 'PO-2026-105', host: 'Sakshi Milmile', method: 'Razorpay IMPS · •••• 7740', requested: '12 Dec 2026', amount: '₹1,840.00', status: 'Rejected' },
+        ];
+        const rows =
+          tab === 'All'
+            ? PAYOUT_ROWS
+            : PAYOUT_ROWS.filter(
+                (r) =>
+                  r.status === tab ||
+                  (tab === 'Clearing' && (r.status === 'Pending' || r.status === 'Approved')),
+              );
+        const badgeCls = (s: string) =>
+          s === 'Paid'
+            ? 'bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac]'
+            : s === 'Pending'
+            ? 'bg-[#fef3c7] dark:bg-[#3f2c0b] text-[#b45309] dark:text-[#fbbf24]'
+            : s === 'Approved'
+            ? 'bg-[#eaf2ff] dark:bg-[#162544] text-[#2563eb] dark:text-[#60a5fa]'
+            : 'bg-[#fde8e6] dark:bg-[#3f1412] text-[#b42318] dark:text-[#fca5a5]';
+        return (
+          <section className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[640px]">
+                <thead className="bg-[#fbf5f3] dark:bg-[#1b070d] text-[11px] font-semibold text-[#6b524f] dark:text-[#b39a96] border-b border-[#ebdcd9] dark:border-[#4d202b]">
+                  <tr>
+                    <th className="px-5 py-2.5">Request ID</th>
+                    <th className="px-5 py-2.5">Host</th>
+                    <th className="px-5 py-2.5">Transfer Rail</th>
+                    <th className="px-5 py-2.5">Requested</th>
+                    <th className="px-5 py-2.5 text-right">Amount</th>
+                    <th className="px-5 py-2.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#f5ecea] dark:divide-[#3a121f]">
+                  {rows.length > 0 ? (
+                    rows.map((r) => (
+                      <tr key={r.id} className="hover:bg-[#fdf2f4]/50 dark:hover:bg-[#3d0516]/40">
+                        <td className="px-5 py-3 font-mono font-semibold text-[#960d32] dark:text-[#ff9fb0]">{r.id}</td>
+                        <td className="px-5 py-3 font-semibold text-[#2b0a14] dark:text-white">{r.host}</td>
+                        <td className="px-5 py-3 text-[#6b524f] dark:text-[#d9c4c0]">{r.method}</td>
+                        <td className="px-5 py-3 font-mono text-[#6b524f] dark:text-[#b39a96]">{r.requested}</td>
+                        <td className="px-5 py-3 font-mono font-bold text-right text-[#2b0a14] dark:text-white">{r.amount}</td>
+                        <td className="px-5 py-3">
+                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${badgeCls(r.status)}`}>{r.status}</span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    PAYOUT_ROWS.map((r) => (
+                      <tr key={r.id} className="hover:bg-[#fdf2f4]/50 dark:hover:bg-[#3d0516]/40">
+                        <td className="px-5 py-3 font-mono font-semibold text-[#960d32] dark:text-[#ff9fb0]">{r.id}</td>
+                        <td className="px-5 py-3 font-semibold text-[#2b0a14] dark:text-white">{r.host}</td>
+                        <td className="px-5 py-3 text-[#6b524f] dark:text-[#d9c4c0]">{r.method}</td>
+                        <td className="px-5 py-3 font-mono text-[#6b524f] dark:text-[#b39a96]">{r.requested}</td>
+                        <td className="px-5 py-3 font-mono font-bold text-right text-[#2b0a14] dark:text-white">{r.amount}</td>
+                        <td className="px-5 py-3">
+                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${badgeCls(r.status)}`}>{r.status}</span>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }
@@ -532,8 +600,14 @@ const LEDGER_ACCOUNTS: Record<
 > = {
   '1000 — Bank (ASSET)': {
     type: 'Asset',
-    balance: '₹0.00',
-    entries: [],
+    balance: '₹2,48,390.00',
+    entries: [
+      { date: '20 Dec 2026', ref: 'JNL-2026-000105', desc: 'Razorpay settlement sweep · Batch W51', side: 'DR', amount: '+₹48,200.00', running: '₹2,48,390.00' },
+      { date: '18 Dec 2026', ref: 'JNL-2026-000102', desc: 'Host payout batch disbursement (NEFT)', side: 'CR', amount: '−₹12,600.00', running: '₹2,00,190.00' },
+      { date: '14 Dec 2026', ref: 'JNL-2026-000099', desc: 'Cloud infra invoice · AWS India', side: 'CR', amount: '−₹9,912.00', running: '₹2,12,790.00' },
+      { date: '10 Dec 2026', ref: 'JNL-2026-000096', desc: 'Razorpay settlement sweep · Batch W50', side: 'DR', amount: '+₹34,850.00', running: '₹2,22,702.00' },
+      { date: '04 Dec 2026', ref: 'JNL-2026-000090', desc: 'Opening operating reserve transfer', side: 'DR', amount: '+₹1,87,852.00', running: '₹1,87,852.00' },
+    ],
   },
   '1010 — Razorpay Receivable (ASSET)': {
     type: 'Asset',
@@ -598,22 +672,30 @@ export function LedgerPage() {
         </div>
 
         <div className="lg:col-span-3 bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] p-4">
-          <div className="text-[11px] text-[#6b524f] dark:text-[#b39a96] inline-flex items-center gap-1.5">
-            <FiIcon name="book-open-cover" size="xs" className="text-[#960d32] dark:text-[#ff9fb0]" />
-            <span>Account Type</span>
+          <div className="text-[11px] font-medium text-[#6b524f] dark:text-[#b39a96]">
+            Account Type
           </div>
-          <div className="font-display text-lg font-bold text-[#2b0a14] dark:text-white mt-1">
-            {current.type}
+          <div className="mt-2 flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-lg bg-[#fdf2f4] dark:bg-[#3d0516] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+              <FiIcon name="book-open-cover" size="xs" />
+            </span>
+            <div className="font-display text-lg font-bold text-[#2b0a14] dark:text-white truncate">
+              {current.type}
+            </div>
           </div>
         </div>
 
         <div className="lg:col-span-3 bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] p-4">
-          <div className="text-[11px] text-[#6b524f] dark:text-[#b39a96] inline-flex items-center gap-1.5">
-            <FiIcon name="indian-rupee-sign" size="xs" className="text-[#960d32] dark:text-[#ff9fb0]" />
-            <span>Closing Balance</span>
+          <div className="text-[11px] font-medium text-[#6b524f] dark:text-[#b39a96]">
+            Closing Balance
           </div>
-          <div className="font-mono text-xl font-bold text-[#960d32] dark:text-[#ff9fb0] mt-1 tabular-nums">
-            <AnimatedNumber value={current.balance} />
+          <div className="mt-2 flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-lg bg-[#fdf2f4] dark:bg-[#3d0516] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+              <FiIcon name="indian-rupee-sign" size="xs" />
+            </span>
+            <div className="font-mono text-xl font-bold text-[#960d32] dark:text-[#ff9fb0] tabular-nums truncate">
+              <AnimatedNumber value={current.balance} />
+            </div>
           </div>
         </div>
       </div>

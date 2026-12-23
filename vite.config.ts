@@ -5,6 +5,8 @@ import path from "path";
 import { defineConfig } from "vite";
 
 export default defineConfig(() => {
+  const rootDir = import.meta.dirname;
+
   return {
     plugins: [
       react(),
@@ -20,8 +22,6 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-
-          const rootDir = import.meta.dirname;
 
           const distDir = path.resolve(rootDir, "dist");
           const srcAssets = path.resolve(rootDir, "src/assets");
@@ -44,15 +44,15 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ["react", "react-dom"],
       alias: {
-        "@": path.resolve(import.meta.dirname, "./src"),
+        "@": path.resolve(rootDir, "src"),
       },
     },
 
     server: {
-      // HMR configuration — do not modify.
+      // Do not modify HMR configuration.
       hmr: process.env.DISABLE_HMR !== "true",
 
-      // File watching configuration — do not modify.
+      // Do not modify file-watching configuration.
       watch: process.env.DISABLE_HMR === "true" ? null : {},
     },
   };

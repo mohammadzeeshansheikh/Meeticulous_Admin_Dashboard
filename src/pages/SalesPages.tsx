@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FiIcon } from '../components/common/FiIcon';
 import { DetailsTrigger } from '../components/common/DetailsTrigger';
 import { useAdmin } from '../context/AdminContext';
@@ -740,6 +741,59 @@ export function SalesPipelinePage() {
       ],
     },
     {
+      id: 'p-6',
+      name: 'Dr. Manjari Dakshindas',
+      source: 'Website',
+      owner: 'Ananya',
+      age: '1d ago',
+      stage: 'Contacted',
+      avatarBg: AVATAR_TONES[0].bg,
+      avatarText: AVATAR_TONES[0].text,
+      activities: [
+        { id: 'a-6b', title: 'Intro call completed', time: '1d ago', color: '#f59e0b' },
+        { id: 'a-6a', title: 'Lead added to New', time: '4d ago', color: '#3b82f6' },
+      ],
+    },
+    {
+      id: 'p-7',
+      name: 'Rohan Kulkarni',
+      source: 'Referral',
+      owner: 'Zeeshan',
+      age: '2d ago',
+      stage: 'Contacted',
+      avatarBg: AVATAR_TONES[1].bg,
+      avatarText: AVATAR_TONES[1].text,
+      activities: [
+        { id: 'a-7b', title: 'WhatsApp brochure sent', time: '2d ago', color: '#f59e0b' },
+      ],
+    },
+    {
+      id: 'p-8',
+      name: 'Neha Verma',
+      source: 'Webinar',
+      owner: 'Ananya',
+      age: '1d ago',
+      stage: 'Demo',
+      avatarBg: AVATAR_TONES[3].bg,
+      avatarText: AVATAR_TONES[3].text,
+      activities: [
+        { id: 'a-8b', title: 'Demo booked for Friday 11 AM', time: '1d ago', color: '#7c3aed' },
+      ],
+    },
+    {
+      id: 'p-9',
+      name: 'Kabir Mehta',
+      source: 'Instagram',
+      owner: 'Zeeshan',
+      age: '4h ago',
+      stage: 'Subscribed',
+      avatarBg: AVATAR_TONES[2].bg,
+      avatarText: AVATAR_TONES[2].text,
+      activities: [
+        { id: 'a-9b', title: 'Activated Meeticulous PRO plan', time: '4h ago', color: '#960d32' },
+      ],
+    },
+    {
       id: 'r-1',
       name: 'Aastha Nikhare',
       source: 'Website',
@@ -1040,7 +1094,10 @@ export function SalesPipelinePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3.5 items-start">
           {activeStages.map((stageName, stageIdx) => {
             const colCards = filteredCards.filter((c) => c.stage === stageName);
-            const displayCount = stageName === 'New' && ownerFilter === 'Anyone' && sourceFilter === 'All' ? 11007 : colCards.length;
+            const displayCount =
+              stageName === 'New' && ownerFilter === 'Anyone' && sourceFilter === 'All'
+                ? 11003 + colCards.length
+                : colCards.length;
             const accent = STAGE_ACCENTS[stageIdx % STAGE_ACCENTS.length];
             const nextStage = stageIdx < activeStages.length - 1 ? activeStages[stageIdx + 1] : null;
 
@@ -1129,31 +1186,34 @@ export function SalesPipelinePage() {
                             </div>
 
                             <div
-                              className="flex items-center justify-between gap-1.5"
+                              className="pt-2.5 border-t border-[#f3e8e5] dark:border-[#3d1722] space-y-2"
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"
+                                  title={`Call ${c.name}`}
                                   aria-label={`Call ${c.name}`}
                                   onClick={() => showToast(`Calling ${c.name}`)}
-                                  className="w-7 h-7 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] bg-[#fbf5f3] dark:bg-[#1f0810] text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#960d32] hover:border-[#960d32]/50 flex items-center justify-center transition-colors"
+                                  className="w-7 h-7 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] bg-[#fbf5f3] dark:bg-[#1f0810] text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#960d32] hover:border-[#960d32]/50 hover:bg-[#fdf2f4] dark:hover:bg-[#36101c] flex items-center justify-center transition-colors"
                                 >
                                   <FiIcon name="phone-flip" size="xs" />
                                 </button>
                                 <button
                                   type="button"
+                                  title={`Email ${c.name}`}
                                   aria-label={`Email ${c.name}`}
                                   onClick={() => showToast(`Emailing ${c.name}`)}
-                                  className="w-7 h-7 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] bg-[#fbf5f3] dark:bg-[#1f0810] text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#960d32] hover:border-[#960d32]/50 flex items-center justify-center transition-colors"
+                                  className="w-7 h-7 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] bg-[#fbf5f3] dark:bg-[#1f0810] text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#960d32] hover:border-[#960d32]/50 hover:bg-[#fdf2f4] dark:hover:bg-[#36101c] flex items-center justify-center transition-colors"
                                 >
                                   <FiIcon name="envelope" size="xs" />
                                 </button>
                                 <button
                                   type="button"
+                                  title={`WhatsApp ${c.name}`}
                                   aria-label={`WhatsApp ${c.name}`}
                                   onClick={() => showToast(`WhatsApp sent to ${c.name}`)}
-                                  className="w-7 h-7 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] bg-[#fbf5f3] dark:bg-[#1f0810] text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#17603c] hover:border-[#1f7a4d]/50 flex items-center justify-center transition-colors"
+                                  className="w-7 h-7 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] bg-[#fbf5f3] dark:bg-[#1f0810] text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#17603c] hover:border-[#1f7a4d]/50 hover:bg-[#e3f4ea]/60 dark:hover:bg-[#173624]/60 flex items-center justify-center transition-colors"
                                 >
                                   <FiIcon name="comment" size="xs" />
                                 </button>
@@ -1163,10 +1223,10 @@ export function SalesPipelinePage() {
                                 <button
                                   type="button"
                                   onClick={() => advanceCard(c.id)}
-                                  className="h-7 px-2.5 rounded-lg bg-[#960d32] hover:bg-[#7a0a28] text-white text-[11px] font-semibold inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+                                  className="w-full h-8 px-3 rounded-lg bg-[#fdf2f4] dark:bg-[#36101c] border border-[#f0cbd4] dark:border-[#5c1c2e] hover:bg-[#960d32] hover:border-[#960d32] dark:hover:bg-[#960d32] text-[#960d32] dark:text-[#ffb4c4] hover:text-white dark:hover:text-white text-[11px] font-semibold flex items-center justify-between gap-2 transition-colors whitespace-nowrap"
                                 >
-                                  <span>{nextStage}</span>
-                                  <span aria-hidden="true">→</span>
+                                  <span className="truncate">Move to {nextStage}</span>
+                                  <span aria-hidden="true" className="shrink-0">→</span>
                                 </button>
                               )}
                             </div>
@@ -1400,7 +1460,23 @@ export function SalesPipelinePage() {
 export function SalesFollowUpsPage() {
   const { showToast } = useAdmin();
   const [tab, setTab] = useState<'Due Today' | 'Overdue' | 'Completed'>('Due Today');
-  const [items, setItems] = useState<Array<{ id: string; lead: string; note: string; due: string }>>([]);
+  const [items, setItems] = useState<Array<{ id: string; lead: string; note: string; due: string; bucket?: 'Due Today' | 'Overdue' | 'Completed' }>>([
+    { id: 'fu-1', lead: 'Aarav Kulkarni', note: 'Confirm 1:1 onboarding demo slot', due: 'Today · 11:30 · Call (High)', bucket: 'Due Today' },
+    { id: 'fu-2', lead: 'Neha Verma', note: 'Send Razorpay KYC verification checklist', due: 'Today · 14:00 · WhatsApp (Normal)', bucket: 'Due Today' },
+    { id: 'fu-3', lead: 'Rohan Deshmukh', note: 'Follow up on Pro annual pricing quote', due: 'Today · 16:00 · Email (High)', bucket: 'Due Today' },
+    { id: 'fu-4', lead: 'Priya Nair', note: 'Share course builder walkthrough video', due: 'Today · 17:15 · WhatsApp (Normal)', bucket: 'Due Today' },
+    { id: 'fu-5', lead: 'Vikram Patel', note: 'Schedule founder discovery call', due: 'Today · 18:30 · Demo (Low)', bucket: 'Due Today' },
+    { id: 'fu-6', lead: 'Meera Kapoor', note: 'Second touch after email open', due: 'Yesterday · 15:00 · Call (High)', bucket: 'Overdue' },
+    { id: 'fu-7', lead: 'Siddharth Rao', note: 'Re-send custom handle reservation link', due: '2 days ago · Email (Normal)', bucket: 'Overdue' },
+    { id: 'fu-8', lead: 'Ananya Joshi', note: 'Confirm portfolio review pricing tier', due: '2 days ago · WhatsApp (High)', bucket: 'Overdue' },
+    { id: 'fu-9', lead: 'Kabir Mehta', note: 'Check calendar sync troubleshooting', due: '3 days ago · Call (Normal)', bucket: 'Overdue' },
+    { id: 'fu-10', lead: 'Devika Sharma', note: 'Follow up on agency referral partnership', due: '4 days ago · Email (Low)', bucket: 'Overdue' },
+    { id: 'fu-11', lead: 'Diksha Karpe', note: 'Verified PAN & payout bank account', due: 'Completed · 19 Dec', bucket: 'Completed' },
+    { id: 'fu-12', lead: 'Shruti Hinge', note: 'Published first 3 mentorship services', due: 'Completed · 18 Dec', bucket: 'Completed' },
+    { id: 'fu-13', lead: 'Ishaan Gupta', note: 'Upgraded account to Meeticulous PRO', due: 'Completed · 17 Dec', bucket: 'Completed' },
+    { id: 'fu-14', lead: 'Tanvi Bansal', note: 'Resolved Google Meet link permission issue', due: 'Completed · 16 Dec', bucket: 'Completed' },
+    { id: 'fu-15', lead: 'Karan Malhotra', note: 'Imported existing 40-client contact CSV', due: 'Completed · 15 Dec', bucket: 'Completed' },
+  ]);
   const [adding, setAdding] = useState(false);
   const [leadName, setLeadName] = useState('');
   const [channel, setChannel] = useState<'Call' | 'WhatsApp' | 'Email' | 'Demo'>('Call');
@@ -1463,7 +1539,7 @@ export function SalesFollowUpsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <KpiStatCard
           label="Due Today"
-          value={items.length}
+          value={items.filter((i) => (i.bucket ?? 'Due Today') === 'Due Today').length}
           icon="calendar-clock"
           tone="green"
           trend="On schedule"
@@ -1473,17 +1549,17 @@ export function SalesFollowUpsPage() {
         />
         <KpiStatCard
           label="Overdue Personal"
-          value={0}
+          value={items.filter((i) => i.bucket === 'Overdue').length}
           icon="triangle-warning"
           tone="brand"
-          trend="0 overdue"
-          trendDirection="up"
-          trendLabel="all SLA checks green"
+          trend={`${items.filter((i) => i.bucket === 'Overdue').length} overdue`}
+          trendDirection={items.some((i) => i.bucket === 'Overdue') ? 'down' : 'up'}
+          trendLabel={items.some((i) => i.bucket === 'Overdue') ? 'needs follow-up' : 'all SLA checks green'}
           sparkline="flat"
         />
         <KpiStatCard
           label="Completed (7d)"
-          value={12}
+          value={items.filter((i) => i.bucket === 'Completed').length}
           icon="check-circle"
           tone="blue"
           trend="100% logged"
@@ -1593,67 +1669,94 @@ export function SalesFollowUpsPage() {
         ))}
       </div>
 
-      {items.length === 0 || tab !== 'Due Today' ? (
-        <section className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] py-16 px-4 text-center space-y-2">
-          <div className="mx-auto w-10 h-10 rounded-full bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac] flex items-center justify-center">
-            <FiIcon name="calendar-clock" size="lg" />
-          </div>
-          <div className="text-sm font-semibold text-[#2b0a14] dark:text-white">All clear</div>
-          <p className="text-xs text-[#6b524f] dark:text-[#b39a96]">
-            No follow-ups pending in {tab}.
-          </p>
-        </section>
-      ) : (
-        <section className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] divide-y divide-[#f5ecea] dark:divide-[#3a121f]">
-          {items.map((it) => (
-            <div key={it.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
-              <div>
-                <div className="text-xs font-semibold text-[#2b0a14] dark:text-white">{it.lead}</div>
-                <div className="text-[11px] text-[#6b524f] dark:text-[#b39a96]">
-                  {it.note} · {it.due}
-                </div>
+      {(() => {
+        const visible = items.filter((it) => (it.bucket ?? 'Due Today') === tab);
+        if (visible.length === 0) {
+          return (
+            <section className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] py-16 px-4 text-center space-y-2">
+              <div className="mx-auto w-10 h-10 rounded-full bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac] flex items-center justify-center">
+                <FiIcon name="calendar-clock" size="lg" />
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setItems((prev) => prev.filter((x) => x.id !== it.id));
-                  showToast(`Completed follow-up for ${it.lead}`);
-                }}
-                className="h-7 px-3 rounded-md bg-[#17603c] text-white text-[11px] font-semibold"
-              >
-                Done
-              </button>
-            </div>
-          ))}
-        </section>
-      )}
+              <div className="text-sm font-semibold text-[#2b0a14] dark:text-white">All clear</div>
+              <p className="text-xs text-[#6b524f] dark:text-[#b39a96]">
+                No follow-ups pending in {tab}.
+              </p>
+            </section>
+          );
+        }
+        return (
+          <section className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] divide-y divide-[#f5ecea] dark:divide-[#3a121f]">
+            {visible.map((it) => (
+              <div key={it.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs font-semibold text-[#2b0a14] dark:text-white">{it.lead}</div>
+                  <div className="text-[11px] text-[#6b524f] dark:text-[#b39a96]">
+                    {it.note} · {it.due}
+                  </div>
+                </div>
+                {tab !== 'Completed' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setItems((prev) =>
+                        prev.map((x) => (x.id === it.id ? { ...x, bucket: 'Completed' } : x))
+                      );
+                      showToast(`Completed follow-up for ${it.lead}`);
+                    }}
+                    className="h-7 px-3 rounded-md bg-[#17603c] text-white text-[11px] font-semibold"
+                  >
+                    Done
+                  </button>
+                ) : (
+                  <span className="px-2 py-0.5 rounded-full bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac] text-[10.5px] font-semibold">
+                    Done
+                  </span>
+                )}
+              </div>
+            ))}
+          </section>
+        );
+      })()}
     </div>
   );
 }
 
-interface DeskMessage {
+interface DeskNote {
   id: string;
-  sender: 'lead' | 'you';
   text: string;
   time: string;
-  isNew?: boolean;
+}
+
+interface DeskActivity {
+  id: string;
+  label: string;
+  time: string;
 }
 
 interface DeskLeadItem {
   id: string;
   name: string;
+  company: string;
+  phone: string;
+  source: string;
+  city: string;
+  stage: 'New' | 'Contacted' | 'Qualified' | 'Demo' | 'Subscribed';
   score: number;
   intent: 'high' | 'low';
-  snippet: string;
-  time: string;
-  channel: 'WhatsApp' | 'Email';
-  unread?: boolean;
+  statusLabel: string;
   nextAction: string;
-  messages: DeskMessage[];
+  nextScheduled: string | null;
+  revenue: number;
+  dealValue: number | null;
+  tags: string[];
+  notes: DeskNote[];
+  activities: DeskActivity[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 interface DeskQueueGroup {
-  key: 'replies' | 'attention' | 'followups' | 'intent' | 'activation';
+  key: 'attention' | 'replies' | 'followups' | 'intent' | 'activation';
   title: string;
   count: number;
   subtitle: string;
@@ -1661,98 +1764,9 @@ interface DeskQueueGroup {
   items: DeskLeadItem[];
 }
 
+const DESK_STAGES: DeskLeadItem['stage'][] = ['New', 'Contacted', 'Qualified', 'Demo', 'Subscribed'];
+
 const INITIAL_DESK_QUEUES: DeskQueueGroup[] = [
-  {
-    key: 'replies',
-    title: 'Replies',
-    count: 6,
-    subtitle: '3 new · leads who wrote back',
-    icon: 'comment',
-    items: [
-      {
-        id: 'r1',
-        name: 'Shubham Datarkar',
-        score: 82,
-        intent: 'high',
-        snippet: '11 am works. Please send the meeting link.',
-        time: '12m',
-        channel: 'WhatsApp',
-        unread: true,
-        nextAction: 'Human contact · High intent',
-        messages: [
-          { id: 'm1', sender: 'lead', text: 'Hi! I attended the webinar. Can we set up a demo this week?', time: '10:12 am' },
-          { id: 'm2', sender: 'you', text: 'Hi Shubham, happy to. Does Tuesday at 11 am work for you?', time: '10:20 am' },
-          { id: 'm3', sender: 'lead', text: '11 am works. Please send the meeting link.', time: '10:41 am', isNew: true },
-        ],
-      },
-      {
-        id: 'r2',
-        name: 'Aastha Nikhare',
-        score: 18,
-        intent: 'low',
-        snippet: 'Please share the pricing details and a sample report.',
-        time: '1h',
-        channel: 'Email',
-        nextAction: 'Send pricing overview',
-        messages: [
-          { id: 'm4', sender: 'lead', text: 'Please share the pricing details and a sample report.', time: '09:30 am', isNew: true },
-        ],
-      },
-      {
-        id: 'r3',
-        name: 'Shruti Hinge',
-        score: 0,
-        intent: 'low',
-        snippet: 'I am busy this week. Can you call me on Monday?',
-        time: '3h',
-        channel: 'WhatsApp',
-        unread: true,
-        nextAction: 'Schedule Monday callback',
-        messages: [
-          { id: 'm5', sender: 'lead', text: 'I am busy this week. Can you call me on Monday?', time: '07:45 am', isNew: true },
-        ],
-      },
-      {
-        id: 'r4',
-        name: "Dr. Sallee's Clinic",
-        score: 37,
-        intent: 'low',
-        snippet: 'Not right now, please check back next month.',
-        time: 'Yesterday',
-        channel: 'WhatsApp',
-        nextAction: 'Move to nurture sequence',
-        messages: [
-          { id: 'm6', sender: 'lead', text: 'Not right now, please check back next month.', time: 'Yesterday' },
-        ],
-      },
-      {
-        id: 'r5',
-        name: 'Dr. Ekta Dental Care, Dharampeth',
-        score: 13,
-        intent: 'low',
-        snippet: 'Thanks, we will let you know.',
-        time: '2d',
-        channel: 'Email',
-        nextAction: 'Follow up in 5 days',
-        messages: [
-          { id: 'm7', sender: 'lead', text: 'Thanks, we will let you know.', time: '2d ago' },
-        ],
-      },
-      {
-        id: 'r6',
-        name: 'DR MANJARI DAKSHINDAS DENTAL CARE',
-        score: 13,
-        intent: 'low',
-        snippet: 'Please send the details on email.',
-        time: '2d',
-        channel: 'WhatsApp',
-        nextAction: 'Send brochure email',
-        messages: [
-          { id: 'm8', sender: 'lead', text: 'Please send the details on email.', time: '2d ago' },
-        ],
-      },
-    ],
-  },
   {
     key: 'attention',
     title: 'Needs Attention',
@@ -1763,29 +1777,221 @@ const INITIAL_DESK_QUEUES: DeskQueueGroup[] = [
       {
         id: 'd1',
         name: 'DR MANJARI DAKSHINDAS DENTAL CARE',
-        score: 13,
+        company: 'Dr MANJARI DAKSHINDAS DENTAL CARE CENTRE · Dental clinic',
+        phone: '919699268101',
+        source: 'competitor-leads',
+        city: 'Dharampeth',
+        stage: 'New',
+        score: 3,
         intent: 'low',
-        snippet: 'Follow-up overdue · Enroll: New Lead nurture',
-        time: '4h',
-        channel: 'WhatsApp',
-        unread: true,
+        statusLabel: 'Follow-up overdue',
         nextAction: 'Enroll: New Lead nurture',
-        messages: [
-          { id: 'dm1', sender: 'you', text: 'Checking in regarding your clinic booking page setup.', time: '2d ago' },
-        ],
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: null,
+        tags: ['grade-A'],
+        notes: [],
+        activities: [],
+        createdAt: '4 Nov 2026, 5:24 pm',
+        updatedAt: '4 Nov',
       },
       {
         id: 'd2',
         name: 'Dr. Ekta Dental Care, Dharampeth',
+        company: 'Dr. Ekta Dental Care · Orthodontics & Implants',
+        phone: '919822314450',
+        source: 'competitor-leads',
+        city: 'Dharampeth',
+        stage: 'New',
         score: 13,
         intent: 'low',
-        snippet: 'Follow-up overdue · Enroll: New Lead nurture',
-        time: '6h',
-        channel: 'Email',
+        statusLabel: 'Follow-up overdue',
         nextAction: 'Enroll: New Lead nurture',
-        messages: [
-          { id: 'dm2', sender: 'you', text: 'Shared Meeticulous setup walkthrough and pricing sheet.', time: '3d ago' },
-        ],
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 18000,
+        tags: ['grade-A', 'dental'],
+        notes: [{ id: 'n-d2-1', text: 'Reception asked to share booking workflow brochure on WhatsApp.', time: '12 Dec · 4:10 pm' }],
+        activities: [{ id: 'a-d2-1', label: 'Intro brochure emailed', time: '12 Dec' }],
+        createdAt: '2 Nov 2026, 11:15 am',
+        updatedAt: '12 Dec',
+      },
+      {
+        id: 'd3',
+        name: 'Shaswat Dental Clinic',
+        company: 'Shaswat Dental Clinic · Multi-specialty care',
+        phone: '919765008214',
+        source: 'competitor-leads',
+        city: 'Sitabuldi',
+        stage: 'Contacted',
+        score: 21,
+        intent: 'low',
+        statusLabel: 'Follow-up overdue',
+        nextAction: 'Enroll: New Lead nurture',
+        nextScheduled: 'Tomorrow · 11:00 am · Call',
+        revenue: 0,
+        dealValue: 24000,
+        tags: ['grade-B'],
+        notes: [],
+        activities: [{ id: 'a-d3-1', label: 'First call attempt — busy', time: '14 Dec' }],
+        createdAt: '6 Nov 2026, 3:40 pm',
+        updatedAt: '14 Dec',
+      },
+      {
+        id: 'd4',
+        name: "Dr Arya's Dental Clinic",
+        company: "Dr Arya's Dental Clinic · Cosmetic dentistry",
+        phone: '919890441239',
+        source: 'website-form',
+        city: 'Ramdaspeth',
+        stage: 'Contacted',
+        score: 28,
+        intent: 'low',
+        statusLabel: 'Follow-up overdue',
+        nextAction: 'Schedule product walkthrough',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: null,
+        tags: ['inbound'],
+        notes: [],
+        activities: [],
+        createdAt: '9 Nov 2026, 1:20 pm',
+        updatedAt: '16 Dec',
+      },
+      {
+        id: 'd5',
+        name: "Dr. Sallee's Clinic",
+        company: "Dr. Sallee's Clinic · Family & Aesthetic Dentistry",
+        phone: '919422119087',
+        source: 'referral',
+        city: 'Civil Lines',
+        stage: 'Qualified',
+        score: 37,
+        intent: 'low',
+        statusLabel: 'Follow-up overdue',
+        nextAction: 'Follow up on annual pricing',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 30000,
+        tags: ['referral', 'grade-A'],
+        notes: [{ id: 'n-d5-1', text: 'Interested in switching from manual WhatsApp scheduling next quarter.', time: '18 Dec · 2:05 pm' }],
+        activities: [{ id: 'a-d5-1', label: 'Qualification call completed', time: '18 Dec' }],
+        createdAt: '11 Nov 2026, 10:05 am',
+        updatedAt: '18 Dec',
+      },
+    ],
+  },
+  {
+    key: 'replies',
+    title: 'Replies',
+    count: 5,
+    subtitle: '3 new · leads who wrote back',
+    icon: 'comment',
+    items: [
+      {
+        id: 'r1',
+        name: 'Shubham Datarkar',
+        company: 'Growth Consultant & Creator · Digital Marketing',
+        phone: '919823415678',
+        source: 'webinar',
+        city: 'Nagpur',
+        stage: 'Qualified',
+        score: 82,
+        intent: 'high',
+        statusLabel: 'Requested meeting link',
+        nextAction: 'Human contact · High intent',
+        nextScheduled: 'Tuesday · 11:00 am · Demo',
+        revenue: 12400,
+        dealValue: 36000,
+        tags: ['high-intent', 'webinar'],
+        notes: [{ id: 'n-r1-1', text: 'Attended live webinar; ready to move 1:1 sessions onto Pro.', time: 'Today · 10:42 am' }],
+        activities: [{ id: 'a-r1-1', label: 'Demo slot confirmed', time: 'Today' }],
+        createdAt: '15 Nov 2026, 9:15 am',
+        updatedAt: 'Today',
+      },
+      {
+        id: 'r2',
+        name: 'Aastha Nikhare',
+        company: 'Software Engineer & Mentor · System Design',
+        phone: '919860224910',
+        source: 'website',
+        city: 'Pune',
+        stage: 'Contacted',
+        score: 18,
+        intent: 'low',
+        statusLabel: 'Asked for pricing & sample report',
+        nextAction: 'Send pricing overview',
+        nextScheduled: null,
+        revenue: 4200,
+        dealValue: 18000,
+        tags: ['mentor'],
+        notes: [],
+        activities: [],
+        createdAt: '17 Nov 2026, 2:30 pm',
+        updatedAt: 'Today',
+      },
+      {
+        id: 'r3',
+        name: 'Shruti Hinge',
+        company: 'Interview Coach · Full-Stack Careers',
+        phone: '919764198223',
+        source: 'instagram',
+        city: 'Nagpur',
+        stage: 'New',
+        score: 24,
+        intent: 'low',
+        statusLabel: 'Requested Monday callback',
+        nextAction: 'Schedule Monday callback',
+        nextScheduled: 'Monday · 10:30 am · Call',
+        revenue: 0,
+        dealValue: null,
+        tags: ['instagram'],
+        notes: [],
+        activities: [],
+        createdAt: '18 Nov 2026, 4:00 pm',
+        updatedAt: 'Today',
+      },
+      {
+        id: 'r4',
+        name: 'Rohan Kulkarni',
+        company: 'Career Strategist · Product Roles',
+        phone: '919850112233',
+        source: 'referral',
+        city: 'Mumbai',
+        stage: 'Demo',
+        score: 64,
+        intent: 'high',
+        statusLabel: 'Asked about custom domain',
+        nextAction: 'Walk through Pro white-label',
+        nextScheduled: null,
+        revenue: 8900,
+        dealValue: 29999,
+        tags: ['pro-lead'],
+        notes: [],
+        activities: [],
+        createdAt: '20 Nov 2026, 6:10 pm',
+        updatedAt: 'Yesterday',
+      },
+      {
+        id: 'r5',
+        name: 'Priya Nair',
+        company: 'Course Creator · UI/UX Design',
+        phone: '919922773344',
+        source: 'webinar',
+        city: 'Bengaluru',
+        stage: 'Contacted',
+        score: 49,
+        intent: 'high',
+        statusLabel: 'Interested in course checkout',
+        nextAction: 'Share GST invoice sample',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 24000,
+        tags: ['courses'],
+        notes: [],
+        activities: [],
+        createdAt: '22 Nov 2026, 12:45 pm',
+        updatedAt: 'Yesterday',
       },
     ],
   },
@@ -1797,40 +2003,223 @@ const INITIAL_DESK_QUEUES: DeskQueueGroup[] = [
     icon: 'calendar-clock',
     items: [
       {
-        id: 'd4',
-        name: 'Aastha Nikhare',
-        score: 18,
+        id: 'f1',
+        name: 'Neha Verma',
+        company: 'Executive Coach · Leadership',
+        phone: '919822909011',
+        source: 'website',
+        city: 'Hyderabad',
+        stage: 'Demo',
+        score: 58,
+        intent: 'high',
+        statusLabel: 'Scheduled check-in today',
+        nextAction: 'Enroll: Pro Trial follow-up',
+        nextScheduled: 'Today · 4:00 pm · Call',
+        revenue: 0,
+        dealValue: 22000,
+        tags: ['trial'],
+        notes: [],
+        activities: [],
+        createdAt: '1 Dec 2026, 11:00 am',
+        updatedAt: 'Yesterday',
+      },
+      {
+        id: 'f2',
+        name: 'Kabir Mehta',
+        company: 'Founder · Growth Labs Studio',
+        phone: '919890123456',
+        source: 'referral',
+        city: 'Delhi',
+        stage: 'Qualified',
+        score: 62,
+        intent: 'high',
+        statusLabel: 'Proposal follow-up due',
+        nextAction: 'Confirm annual billing option',
+        nextScheduled: 'Today · 5:30 pm · WhatsApp',
+        revenue: 5600,
+        dealValue: 48000,
+        tags: ['agency', 'grade-A'],
+        notes: [],
+        activities: [],
+        createdAt: '3 Dec 2026, 1:10 pm',
+        updatedAt: '2 days ago',
+      },
+      {
+        id: 'f3',
+        name: 'Ananya Joshi',
+        company: 'Portfolio Mentor · Design Systems',
+        phone: '919765332211',
+        source: 'instagram',
+        city: 'Pune',
+        stage: 'Contacted',
+        score: 31,
         intent: 'low',
-        snippet: 'Scheduled check-in for Pro plan trial',
-        time: 'Today',
-        channel: 'Email',
-        nextAction: 'Enroll: New Lead nurture',
-        messages: [
-          { id: 'dm4', sender: 'you', text: 'Hi Aastha, happy to walk you through Pro features whenever ready.', time: 'Yesterday' },
-        ],
+        statusLabel: 'Follow-up due',
+        nextAction: 'Share payout fee comparison',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 12000,
+        tags: ['design'],
+        notes: [],
+        activities: [],
+        createdAt: '6 Dec 2026, 3:25 pm',
+        updatedAt: '3 days ago',
+      },
+      {
+        id: 'f4',
+        name: 'Vikram Patel',
+        company: 'Startup Advisor · B2B SaaS',
+        phone: '919823007766',
+        source: 'linkedin',
+        city: 'Ahmedabad',
+        stage: 'New',
+        score: 42,
+        intent: 'low',
+        statusLabel: 'Discovery call reminder',
+        nextAction: 'Call to confirm slot',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: null,
+        tags: ['saas'],
+        notes: [],
+        activities: [],
+        createdAt: '8 Dec 2026, 10:00 am',
+        updatedAt: '3 days ago',
+      },
+      {
+        id: 'f5',
+        name: 'Devika Sharma',
+        company: 'Wellness & Yoga Coach',
+        phone: '919422885500',
+        source: 'website',
+        city: 'Jaipur',
+        stage: 'Contacted',
+        score: 26,
+        intent: 'low',
+        statusLabel: 'Follow-up due',
+        nextAction: 'Send recurring membership guide',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 15000,
+        tags: ['wellness'],
+        notes: [],
+        activities: [],
+        createdAt: '10 Dec 2026, 9:40 am',
+        updatedAt: '4 days ago',
       },
     ],
   },
   {
     key: 'intent',
     title: 'High Intent',
-    count: 1,
+    count: 5,
     subtitle: 'Strong buying signals, unclaimed',
     icon: 'bolt',
     items: [
       {
-        id: 'd7',
+        id: 'h1',
         name: 'Shubham Datarkar',
+        company: 'Growth Consultant & Creator',
+        phone: '919823415678',
+        source: 'webinar',
+        city: 'Nagpur',
+        stage: 'Qualified',
         score: 82,
         intent: 'high',
-        snippet: 'High intent (score 82) · Requested meeting link',
-        time: '12m',
-        channel: 'WhatsApp',
-        unread: true,
+        statusLabel: 'Visited pricing page 4x',
         nextAction: 'Human contact · High intent',
-        messages: [
-          { id: 'dm7', sender: 'lead', text: 'Can we finalize the demo slot today?', time: '12m ago', isNew: true },
-        ],
+        nextScheduled: null,
+        revenue: 12400,
+        dealValue: 36000,
+        tags: ['high-intent', 'grade-A'],
+        notes: [],
+        activities: [],
+        createdAt: '15 Nov 2026, 9:15 am',
+        updatedAt: 'Today',
+      },
+      {
+        id: 'h2',
+        name: 'Siddharth Rao',
+        company: 'Engineering Manager · Mock Interviews',
+        phone: '919845661122',
+        source: 'website',
+        city: 'Bengaluru',
+        stage: 'Demo',
+        score: 79,
+        intent: 'high',
+        statusLabel: 'Started Pro checkout flow',
+        nextAction: 'Assist Razorpay setup',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 29999,
+        tags: ['hot', 'checkout'],
+        notes: [],
+        activities: [],
+        createdAt: '12 Dec 2026, 4:15 pm',
+        updatedAt: 'Today',
+      },
+      {
+        id: 'h3',
+        name: 'Meera Kapoor',
+        company: 'Legal Consultant · Startup Compliance',
+        phone: '919820778899',
+        source: 'referral',
+        city: 'Mumbai',
+        stage: 'Qualified',
+        score: 76,
+        intent: 'high',
+        statusLabel: 'Requested GST & TDS walkthrough',
+        nextAction: 'Send compliance deck',
+        nextScheduled: null,
+        revenue: 6400,
+        dealValue: 40000,
+        tags: ['grade-A', 'legal'],
+        notes: [],
+        activities: [],
+        createdAt: '14 Dec 2026, 2:50 pm',
+        updatedAt: 'Yesterday',
+      },
+      {
+        id: 'h4',
+        name: 'Ishaan Gupta',
+        company: 'Data Science Mentor',
+        phone: '919811443322',
+        source: 'webinar',
+        city: 'Gurugram',
+        stage: 'Demo',
+        score: 74,
+        intent: 'high',
+        statusLabel: 'Clicked WhatsApp CTA twice',
+        nextAction: 'Offer 14-day Pro upgrade',
+        nextScheduled: null,
+        revenue: 2800,
+        dealValue: 24000,
+        tags: ['webinar', 'data'],
+        notes: [],
+        activities: [],
+        createdAt: '16 Dec 2026, 11:30 am',
+        updatedAt: 'Yesterday',
+      },
+      {
+        id: 'h5',
+        name: 'Tanvi Bansal',
+        company: 'Brand Strategist · Freelance Coaches',
+        phone: '919833556677',
+        source: 'instagram',
+        city: 'Pune',
+        stage: 'Qualified',
+        score: 71,
+        intent: 'high',
+        statusLabel: 'Created draft service + course',
+        nextAction: 'Help publish first listing',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 18000,
+        tags: ['creator'],
+        notes: [],
+        activities: [],
+        createdAt: '17 Dec 2026, 5:05 pm',
+        updatedAt: '2 days ago',
       },
     ],
   },
@@ -1842,105 +2231,765 @@ const INITIAL_DESK_QUEUES: DeskQueueGroup[] = [
     icon: 'user-check',
     items: [
       {
-        id: 'd8',
+        id: 'ac1',
         name: 'Mohammad zeeshan sheikh',
-        score: 0,
+        company: 'Tech Mentor · React & Node.js',
+        phone: '919823998877',
+        source: 'host_signup',
+        city: 'Nagpur',
+        stage: 'Contacted',
+        score: 40,
         intent: 'low',
-        snippet: 'Live — no booking yet · Offer setup help',
-        time: '1d',
-        channel: 'WhatsApp',
+        statusLabel: 'Live — no booking yet',
         nextAction: 'Nudge first service listing',
-        messages: [
-          { id: 'dm8', sender: 'you', text: 'Welcome aboard! Want help publishing your first 1:1 session?', time: '1d ago' },
-        ],
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: null,
+        tags: ['onboarding'],
+        notes: [],
+        activities: [],
+        createdAt: '10 Dec 2026, 8:20 am',
+        updatedAt: '1 day ago',
+      },
+      {
+        id: 'ac2',
+        name: 'Diksha Karpe',
+        company: 'Content Writer & Strategist',
+        phone: '919765448899',
+        source: 'host_signup',
+        city: 'Nagpur',
+        stage: 'Qualified',
+        score: 52,
+        intent: 'low',
+        statusLabel: 'KYC approved · Calendar missing',
+        nextAction: 'Help connect Google Calendar',
+        nextScheduled: null,
+        revenue: 1200,
+        dealValue: 12000,
+        tags: ['kyc-done'],
+        notes: [],
+        activities: [],
+        createdAt: '11 Dec 2026, 1:15 pm',
+        updatedAt: '2 days ago',
+      },
+      {
+        id: 'ac3',
+        name: 'Sakshi Milmile',
+        company: 'AI Automation Specialist',
+        phone: '919860554433',
+        source: 'host_signup',
+        city: 'Nagpur',
+        stage: 'New',
+        score: 34,
+        intent: 'low',
+        statusLabel: 'Profile 60% complete',
+        nextAction: 'Send quick-launch checklist',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: null,
+        tags: ['ai-host'],
+        notes: [],
+        activities: [],
+        createdAt: '13 Dec 2026, 3:45 pm',
+        updatedAt: '2 days ago',
+      },
+      {
+        id: 'ac4',
+        name: 'Karan Malhotra',
+        company: 'Finance & Tax Advisor',
+        phone: '919810996655',
+        source: 'host_signup',
+        city: 'Delhi',
+        stage: 'Contacted',
+        score: 46,
+        intent: 'low',
+        statusLabel: 'PAN uploaded · pending payout bank',
+        nextAction: 'Assist bank verification',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: 18000,
+        tags: ['finance'],
+        notes: [],
+        activities: [],
+        createdAt: '15 Dec 2026, 10:30 am',
+        updatedAt: '3 days ago',
+      },
+      {
+        id: 'ac5',
+        name: 'Aditi Kulkarni',
+        company: 'Product Design Coach',
+        phone: '919890665544',
+        source: 'host_signup',
+        city: 'Pune',
+        stage: 'New',
+        score: 29,
+        intent: 'low',
+        statusLabel: 'Signed up · awaiting first service',
+        nextAction: 'Schedule 10-min setup call',
+        nextScheduled: null,
+        revenue: 0,
+        dealValue: null,
+        tags: ['new-host'],
+        notes: [],
+        activities: [],
+        createdAt: '16 Dec 2026, 6:00 pm',
+        updatedAt: '4 days ago',
       },
     ],
   },
 ];
 
 export function SalesDeskPage() {
+  const navigate = useNavigate();
   const { showToast, openCardDetail } = useAdmin();
   const [queues, setQueues] = useState<DeskQueueGroup[]>(INITIAL_DESK_QUEUES);
-  const [activeQueueKey, setActiveQueueKey] = useState<DeskQueueGroup['key']>('replies');
-  const [channelFilter, setChannelFilter] = useState<'All' | 'WhatsApp' | 'Email'>('All');
-  const [selectedLeadId, setSelectedLeadId] = useState<string>('r1');
-  const [replyChannel, setReplyChannel] = useState<'WhatsApp' | 'Email'>('WhatsApp');
-  const [replyText, setReplyText] = useState('');
+  const [activeQueueKey, setActiveQueueKey] = useState<DeskQueueGroup['key']>('attention');
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
+
+  // Interactive states inside the Lead Detail Panel
+  const [editingDealValue, setEditingDealValue] = useState(false);
+  const [dealValueDraft, setDealValueDraft] = useState('');
+  const [scheduling, setScheduling] = useState(false);
+  const [scheduleDraft, setScheduleDraft] = useState('');
+  const [addingTag, setAddingTag] = useState(false);
+  const [tagDraft, setTagDraft] = useState('');
+  const [addingNote, setAddingNote] = useState(false);
+  const [noteDraft, setNoteDraft] = useState('');
+  const [activityMenuOpen, setActivityMenuOpen] = useState(false);
 
   const activeQueue = queues.find((q) => q.key === activeQueueKey) ?? queues[0];
-  const visibleItems = useMemo(
-    () =>
-      activeQueue.items.filter((i) =>
-        channelFilter === 'All' ? true : i.channel === channelFilter
-      ),
-    [activeQueue, channelFilter]
-  );
-
   const activeLead =
-    visibleItems.find((i) => i.id === selectedLeadId) ?? visibleItems[0] ?? null;
+    selectedLeadId ? activeQueue.items.find((i) => i.id === selectedLeadId) ?? null : null;
 
-  const markAllRead = () => {
-    setQueues((prev) =>
-      prev.map((q) => ({
-        ...q,
-        items: q.items.map((item) => ({ ...item, unread: false })),
-      }))
-    );
-    showToast('Marked all queue messages as read');
-  };
+  useBodyScrollLock(Boolean(activeLead));
 
-  const handleSendReply = (textOverride?: string) => {
-    const content = (textOverride ?? replyText).trim();
-    if (!activeLead || !content) return;
+  useEffect(() => {
+    if (!activeLead) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedLeadId(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeLead]);
+
+  const updateLead = (leadId: string, updater: (item: DeskLeadItem) => DeskLeadItem) => {
     setQueues((prev) =>
       prev.map((q) =>
         q.key !== activeQueueKey
           ? q
-          : {
-              ...q,
-              items: q.items.map((item) =>
-                item.id !== activeLead.id
-                  ? item
-                  : {
-                      ...item,
-                      unread: false,
-                      snippet: content,
-                      time: 'Just now',
-                      messages: [
-                        ...item.messages.map((m) => ({ ...m, isNew: false })),
-                        {
-                          id: `msg-${Date.now()}`,
-                          sender: 'you',
-                          text: content,
-                          time: 'Just now',
-                        },
-                      ],
-                    }
-              ),
-            }
+          : { ...q, items: q.items.map((item) => (item.id === leadId ? updater(item) : item)) }
       )
     );
-    if (!textOverride) setReplyText('');
-    showToast(`${replyChannel} reply sent to ${activeLead.name}`);
   };
 
-  const handleAction = (queueKey: DeskQueueGroup['key'], itemId: string, itemName: string, action: string) => {
+  const resetPanelForms = () => {
+    setEditingDealValue(false);
+    setScheduling(false);
+    setAddingTag(false);
+    setAddingNote(false);
+    setActivityMenuOpen(false);
+  };
+
+  const selectLead = (leadId: string) => {
+    setSelectedLeadId(leadId);
+    resetPanelForms();
+  };
+
+  const handleAction = (
+    queueKey: DeskQueueGroup['key'],
+    itemId: string,
+    itemName: string,
+    action: string
+  ) => {
     setQueues((prev) =>
       prev.map((q) => {
         if (q.key !== queueKey) return q;
+        const remaining = q.items.filter((i) => i.id !== itemId);
+        if (selectedLeadId === itemId) {
+          setSelectedLeadId(null);
+        }
         return {
           ...q,
           count: Math.max(0, q.count - 1),
-          items: q.items.filter((i) => i.id !== itemId),
+          items: remaining,
         };
       })
     );
     showToast(`${action}: ${itemName}`);
   };
 
+  const handleSaveDealValue = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeLead) return;
+    const numeric = Number(dealValueDraft.replace(/[^0-9.]/g, ''));
+    updateLead(activeLead.id, (item) => ({
+      ...item,
+      dealValue: Number.isFinite(numeric) && numeric > 0 ? Math.round(numeric) : null,
+      updatedAt: 'Just now',
+    }));
+    setEditingDealValue(false);
+    setDealValueDraft('');
+    showToast(`Deal value updated for ${activeLead.name}`);
+  };
+
+  const handleSaveSchedule = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeLead || !scheduleDraft.trim()) return;
+    updateLead(activeLead.id, (item) => ({
+      ...item,
+      nextScheduled: scheduleDraft.trim(),
+      updatedAt: 'Just now',
+      activities: [
+        { id: `act-${Date.now()}`, label: `Scheduled: ${scheduleDraft.trim()}`, time: 'Just now' },
+        ...item.activities,
+      ],
+    }));
+    setScheduling(false);
+    setScheduleDraft('');
+    showToast(`Next action scheduled for ${activeLead.name}`);
+  };
+
+  const handleAddTag = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeLead || !tagDraft.trim()) return;
+    const cleaned = tagDraft.trim();
+    if (!activeLead.tags.includes(cleaned)) {
+      updateLead(activeLead.id, (item) => ({
+        ...item,
+        tags: [...item.tags, cleaned],
+        updatedAt: 'Just now',
+      }));
+      showToast(`Tag "${cleaned}" added`);
+    }
+    setTagDraft('');
+    setAddingTag(false);
+  };
+
+  const handleRemoveTag = (tag: string) => {
+    if (!activeLead) return;
+    updateLead(activeLead.id, (item) => ({
+      ...item,
+      tags: item.tags.filter((t) => t !== tag),
+      updatedAt: 'Just now',
+    }));
+  };
+
+  const handleAddNote = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeLead || !noteDraft.trim()) return;
+    const text = noteDraft.trim();
+    updateLead(activeLead.id, (item) => ({
+      ...item,
+      notes: [{ id: `note-${Date.now()}`, text, time: 'Just now' }, ...item.notes],
+      updatedAt: 'Just now',
+    }));
+    setNoteDraft('');
+    setAddingNote(false);
+    showToast(`Note added for ${activeLead.name}`);
+  };
+
+  const logActivity = (label: string) => {
+    if (!activeLead) return;
+    updateLead(activeLead.id, (item) => ({
+      ...item,
+      updatedAt: 'Just now',
+      activities: [{ id: `act-${Date.now()}`, label, time: 'Just now' }, ...item.activities],
+    }));
+    setActivityMenuOpen(false);
+    showToast(`${label} · ${activeLead.name}`);
+  };
+
+  const renderDetailPanel = (lead: DeskLeadItem) => (
+    <div className="flex flex-col h-full bg-white dark:bg-[#1f0810]">
+      {/* Panel Top Bar */}
+      <div className="px-5 sm:px-6 py-3 border-b border-[#f0e5e2] dark:border-[#3d1722] flex items-center justify-between gap-3 shrink-0">
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedLeadId(null);
+            navigate('/sales/leads');
+          }}
+          className="text-xs font-medium text-[#6b524f] dark:text-[#d9c4c0] hover:text-[#960d32] dark:hover:text-[#ff9fb0] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>Open full page</span>
+          <FiIcon name="arrow-up-right-from-square" size="xs" />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Close lead details"
+          onClick={() => setSelectedLeadId(null)}
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[#6b524f] dark:text-[#d9c4c0] hover:bg-[#f5ecea] dark:hover:bg-[#3a121f] hover:text-[#2b0a14] dark:hover:text-white transition-colors"
+        >
+          <FiIcon name="cross-small" size="md" />
+        </button>
+      </div>
+
+      {/* Panel Body — balanced spacing so all content fits cleanly inside the 80% drawer */}
+      <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
+        {/* Header Row + Next Action Card */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+          <div className="md:col-span-7 flex items-start gap-3.5 min-w-0">
+            <span className="w-14 h-14 rounded-full bg-[#fdf2f4] dark:bg-[#4a1626] text-[#960d32] dark:text-[#ffb4c4] border border-[#f0cbd4] dark:border-[#6e2438] flex items-center justify-center text-base font-bold shrink-0">
+              {getInitials(lead.name)}
+            </span>
+
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <h2 className="font-display text-lg font-bold tracking-tight text-[#2b0a14] dark:text-white leading-snug">
+                {lead.name}
+              </h2>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#3d1120] border border-[#f0cbd4] dark:border-[#5c1c2e] text-[11px] font-semibold text-[#960d32] dark:text-[#ffb4c4]">
+                  {lead.stage}
+                </span>
+                <span className="font-mono text-xs font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                  {lead.score}
+                </span>
+                {lead.intent === 'high' && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#e3f4ea] dark:bg-[#173624] text-[10.5px] font-semibold text-[#17603c] dark:text-[#86efac]">
+                    High intent
+                  </span>
+                )}
+              </div>
+
+              <p className="text-xs text-[#6b524f] dark:text-[#d9c4c0] truncate">
+                {lead.company}
+              </p>
+
+              <div className="space-y-1 pt-0.5 text-xs text-[#6b524f] dark:text-[#b39a96]">
+                <div className="flex items-center gap-1.5 font-mono">
+                  <FiIcon name="phone-flip" size="xs" className="text-[#8c716d]" />
+                  <span>{lead.phone}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <FiIcon name="clock" size="xs" className="text-[#8c716d]" />
+                  <span>
+                    Source: {lead.source} · {lead.city}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  openCardDetail({
+                    title: lead.name,
+                    subtitle: `${lead.company}`,
+                    badge: `${lead.stage} · Score ${lead.score}`,
+                    badgeTone: lead.intent === 'high' ? 'green' : 'brand',
+                    icon: 'user-check',
+                    metricValue: lead.dealValue ? `₹${lead.dealValue.toLocaleString('en-IN')}` : `₹${lead.revenue.toLocaleString('en-IN')}`,
+                    metricCaption: lead.dealValue ? 'Estimated deal value' : 'Recorded revenue',
+                    fields: [
+                      { label: 'Phone', value: lead.phone, tone: 'mono' },
+                      { label: 'Source', value: `${lead.source} · ${lead.city}`, tone: 'default' },
+                      { label: 'Stage', value: lead.stage, tone: 'brand' },
+                      { label: 'Next Action', value: lead.nextAction, tone: 'green' },
+                    ],
+                  })
+                }
+                className="pt-1 text-xs font-semibold text-[#960d32] dark:text-[#ff9fb0] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Customer 360</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Next Action Card */}
+          <div className="md:col-span-5 rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fcf9f8] dark:bg-[#1b070d] p-4 space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <span className="w-9 h-9 rounded-xl bg-[#fdf2f4] dark:bg-[#3a121f] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                  <FiIcon name="calendar-clock" size="sm" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold text-[#960d32] dark:text-[#ff9fb0]">
+                    Next action
+                  </div>
+                  <div className="text-xs font-medium text-[#4d3634] dark:text-[#e6d5d2] mt-0.5 leading-snug">
+                    {lead.nextScheduled ?? 'Nothing scheduled.'}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setScheduling((v) => !v);
+                  setScheduleDraft(lead.nextScheduled ?? '');
+                }}
+                className="h-8 px-3 rounded-lg border border-[#ebdcd9] dark:border-[#4d202b] bg-white dark:bg-[#2a0d17] hover:border-[#960d32] text-xs font-semibold text-[#2b0a14] dark:text-white transition-colors shrink-0"
+              >
+                Schedule
+              </button>
+            </div>
+
+            {scheduling && (
+              <form onSubmit={handleSaveSchedule} className="space-y-2 pt-2 border-t border-[#ebdcd9] dark:border-[#3d1722]">
+                <input
+                  type="text"
+                  value={scheduleDraft}
+                  onChange={(e) => setScheduleDraft(e.target.value)}
+                  placeholder="e.g. Tomorrow · 3:00 pm · Follow-up call"
+                  className={formInputClass}
+                />
+                <div className="flex justify-end gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setScheduling(false)}
+                    className="h-7 px-2.5 rounded-md text-[11px] font-medium text-[#6b524f] dark:text-[#b39a96] hover:bg-[#f5ecea] dark:hover:bg-[#36101c]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="h-7 px-3 rounded-md bg-[#960d32] hover:bg-[#7a0a28] text-white text-[11px] font-semibold"
+                  >
+                    Save
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+
+        {/* 3 Metric Cards: Revenue, Deal value, Stage */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {/* Revenue */}
+          <div className="rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fcf9f8] dark:bg-[#1b070d] p-4">
+            <div className="text-[11px] font-medium text-[#6b524f] dark:text-[#b39a96]">Revenue</div>
+            <div className="mt-2 flex items-center gap-2.5 min-w-0">
+              <span className="w-9 h-9 rounded-full bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac] flex items-center justify-center shrink-0">
+                <FiIcon name="indian-rupee-sign" size="sm" />
+              </span>
+              <div className="font-mono text-base font-bold text-[#2b0a14] dark:text-white tabular-nums truncate">
+                ₹{lead.revenue.toLocaleString('en-IN')}
+              </div>
+            </div>
+          </div>
+
+          {/* Deal value */}
+          <div className="rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fcf9f8] dark:bg-[#1b070d] p-4">
+            <div className="text-[11px] font-medium text-[#6b524f] dark:text-[#b39a96]">Deal value</div>
+            <div className="mt-2 flex items-center gap-2.5 min-w-0">
+              <span className="w-9 h-9 rounded-full bg-[#fdf2f4] dark:bg-[#3a121f] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                <FiIcon name="tags" size="sm" />
+              </span>
+              <div className="min-w-0 flex-1">
+                {editingDealValue ? (
+                  <form onSubmit={handleSaveDealValue} className="flex items-center gap-1">
+                    <input
+                      type="text"
+                      autoFocus
+                      value={dealValueDraft}
+                      onChange={(e) => setDealValueDraft(e.target.value)}
+                      placeholder="25000"
+                      className="w-full h-7 px-2 rounded-md border border-[#960d32] bg-white dark:bg-[#2a0d17] text-xs font-mono text-[#2b0a14] dark:text-white focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="h-7 px-2 rounded-md bg-[#960d32] text-white text-[10.5px] font-semibold"
+                    >
+                      OK
+                    </button>
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDealValueDraft(lead.dealValue ? String(lead.dealValue) : '');
+                      setEditingDealValue(true);
+                    }}
+                    className="font-mono text-base font-bold text-[#2b0a14] dark:text-white hover:text-[#960d32] dark:hover:text-[#ff9fb0] inline-flex items-center gap-1.5 tabular-nums"
+                  >
+                    <span>
+                      {lead.dealValue ? `₹${lead.dealValue.toLocaleString('en-IN')}` : 'Set'}
+                    </span>
+                    <span className="text-[11px] font-normal text-[#8c716d]">✎</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Stage */}
+          <div className="rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fcf9f8] dark:bg-[#1b070d] p-4">
+            <div className="text-[11px] font-medium text-[#6b524f] dark:text-[#b39a96]">Stage</div>
+            <div className="mt-2 flex items-center gap-2.5 min-w-0">
+              <span className="w-9 h-9 rounded-full bg-[#fdf2f4] dark:bg-[#3a121f] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                <FiIcon name="chart-line-up" size="sm" />
+              </span>
+              <select
+                aria-label="Update lead stage"
+                value={lead.stage}
+                onChange={(e) => {
+                  const next = e.target.value as DeskLeadItem['stage'];
+                  updateLead(lead.id, (item) => ({
+                    ...item,
+                    stage: next,
+                    updatedAt: 'Just now',
+                    activities: [
+                      { id: `act-${Date.now()}`, label: `Stage changed to ${next}`, time: 'Just now' },
+                      ...item.activities,
+                    ],
+                  }));
+                  showToast(`${lead.name} moved to ${next}`);
+                }}
+                className="min-w-0 px-2.5 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#3d1120] border border-[#f0cbd4] dark:border-[#5c1c2e] text-xs font-semibold text-[#960d32] dark:text-[#ffb4c4] focus:outline-none focus:ring-2 focus:ring-[#e0506f]/40 cursor-pointer"
+              >
+                {DESK_STAGES.map((st) => (
+                  <option key={st} value={st} className="bg-white dark:bg-[#240b13] text-[#2b0a14] dark:text-white">
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="space-y-2.5">
+          <div className="text-xs font-semibold text-[#4d3634] dark:text-[#d9c4c0]">
+            Quick actions
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              onClick={() => logActivity('WhatsApp outreach launched')}
+              className="h-11 rounded-full bg-[#1f7a4d] hover:bg-[#17603c] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <FiIcon name="comment" size="xs" />
+              <span>WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => logActivity('Email outreach launched')}
+              className="h-11 rounded-full bg-[#960d32] hover:bg-[#7a0a28] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <FiIcon name="envelope" size="xs" />
+              <span>Email</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => logActivity('Outbound call initiated')}
+              className="h-11 rounded-full bg-[#dc4c64] hover:bg-[#c13b52] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <FiIcon name="phone-call" size="xs" />
+              <span>Call</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2.5 relative">
+            <div className="flex-1 relative">
+              <button
+                type="button"
+                onClick={() => setActivityMenuOpen((v) => !v)}
+                className="w-full h-10 px-4 rounded-full border border-[#ebdcd9] dark:border-[#4d202b] bg-white dark:bg-[#1b070d] hover:border-[#960d32] text-xs font-semibold text-[#2b0a14] dark:text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <FiIcon name="plus" size="xs" />
+                <span>Add activity</span>
+                <FiIcon name="angle-small-down" size="xs" className="text-[#8c716d]" />
+              </button>
+
+              {activityMenuOpen && (
+                <div className="absolute left-0 right-0 mt-1.5 z-20 rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] bg-white dark:bg-[#2a0d17] shadow-lg py-1.5">
+                  {[
+                    'Log Call',
+                    'Log Email',
+                    'Log WhatsApp',
+                    'Log Demo Meeting',
+                    'Send Proposal',
+                  ].map((act) => (
+                    <button
+                      key={act}
+                      type="button"
+                      onClick={() => logActivity(act)}
+                      className="w-full px-3.5 py-2 text-left text-xs font-medium text-[#2b0a14] dark:text-[#f0e4e2] hover:bg-[#fdf2f4] dark:hover:bg-[#3d1120] transition-colors"
+                    >
+                      {act}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => logActivity('Enrolled in New Lead nurture sequence')}
+              className="h-10 px-5 rounded-full border border-[#ebdcd9] dark:border-[#4d202b] bg-white dark:bg-[#1b070d] hover:border-[#960d32] text-xs font-semibold text-[#2b0a14] dark:text-white transition-colors shrink-0"
+            >
+              Enrol
+            </button>
+          </div>
+        </div>
+
+        {/* 2-column bottom section so Tags, Recent Activity & Notes all sit visible without scrolling */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          {/* Left: Tags + Recent Activity */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-[#4d3634] dark:text-[#d9c4c0]">Tags</div>
+              <div className="flex flex-wrap items-center gap-2">
+                {lead.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#f5ecea] dark:bg-[#36101c] text-xs font-medium text-[#4d3634] dark:text-[#f0e4e2]"
+                  >
+                    <span>{tag}</span>
+                    <button
+                      type="button"
+                      aria-label={`Remove tag ${tag}`}
+                      onClick={() => handleRemoveTag(tag)}
+                      className="text-[#8c716d] hover:text-[#960d32] dark:hover:text-[#ff9fb0]"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+
+                {addingTag ? (
+                  <form onSubmit={handleAddTag} className="inline-flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      autoFocus
+                      value={tagDraft}
+                      onChange={(e) => setTagDraft(e.target.value)}
+                      placeholder="Tag name"
+                      className="h-8 w-28 px-2.5 rounded-full border border-[#960d32] bg-white dark:bg-[#1b070d] text-xs text-[#2b0a14] dark:text-white focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="h-8 px-3 rounded-full bg-[#960d32] text-white text-xs font-semibold"
+                    >
+                      Add
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAddingTag(false)}
+                      className="h-8 px-2 text-xs text-[#8c716d]"
+                    >
+                      Cancel
+                    </button>
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setAddingTag(true)}
+                    className="h-8 px-3 rounded-full border border-dashed border-[#d8c6c2] dark:border-[#5c2635] text-xs font-medium text-[#6b524f] dark:text-[#b39a96] hover:border-[#960d32] hover:text-[#960d32] dark:hover:text-[#ff9fb0] transition-colors"
+                  >
+                    + Tag
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-[#4d3634] dark:text-[#d9c4c0]">
+                Recent activity
+              </div>
+              {lead.activities.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-[#ebdcd9] dark:border-[#4d202b] bg-[#fcf9f8] dark:bg-[#1b070d] px-3.5 py-3 text-xs text-[#8c716d] dark:text-[#9c8480]">
+                  No activity logged yet.
+                </div>
+              ) : (
+                <div className="divide-y divide-[#f3e8e5] dark:divide-[#3a121f] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] bg-white dark:bg-[#1b070d]">
+                  {lead.activities.map((a) => (
+                    <div key={a.id} className="px-3.5 py-2 flex items-center justify-between gap-3 text-xs">
+                      <span className="text-[#2b0a14] dark:text-[#f0e4e2] truncate">{a.label}</span>
+                      <span className="font-mono text-[10.5px] text-[#8c716d] dark:text-[#9c8480] shrink-0">
+                        {a.time}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right: Notes Card */}
+          <div className="lg:col-span-7 rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fcf9f8] dark:bg-[#1b070d] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#fef3c7] dark:bg-[#3f2c0b] text-[#b45309] dark:text-[#fbbf24] flex items-center justify-center shrink-0">
+                  <FiIcon name="document" size="xs" />
+                </span>
+                <h3 className="text-xs font-bold text-[#2b0a14] dark:text-white">Notes</h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setAddingNote((v) => !v)}
+                className="h-8 px-3 rounded-lg border border-[#ebdcd9] dark:border-[#4d202b] bg-white dark:bg-[#2a0d17] hover:border-[#960d32] text-xs font-semibold text-[#2b0a14] dark:text-white transition-colors"
+              >
+                Add note
+              </button>
+            </div>
+
+            {addingNote && (
+              <form onSubmit={handleAddNote} className="space-y-2">
+                <textarea
+                  rows={2}
+                  autoFocus
+                  value={noteDraft}
+                  onChange={(e) => setNoteDraft(e.target.value)}
+                  placeholder="Write a call summary, pricing context, or next step..."
+                  className={formTextareaClass}
+                />
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAddingNote(false)}
+                    className="h-8 px-3 rounded-lg text-xs font-medium text-[#6b524f] dark:text-[#b39a96] hover:bg-[#f5ecea] dark:hover:bg-[#36101c]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="h-8 px-3.5 rounded-lg bg-[#960d32] hover:bg-[#7a0a28] text-white text-xs font-semibold"
+                  >
+                    Save note
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {lead.notes.length === 0 ? (
+              <p className="text-xs text-[#8c716d] dark:text-[#9c8480]">No notes added yet.</p>
+            ) : (
+              <div className="space-y-2">
+                {lead.notes.map((n) => (
+                  <div
+                    key={n.id}
+                    className="rounded-xl bg-white dark:bg-[#240b13] border border-[#ebdcd9] dark:border-[#471c28] px-3.5 py-2.5 text-xs space-y-1"
+                  >
+                    <p className="text-[#2b0a14] dark:text-[#f0e4e2] leading-relaxed">{n.text}</p>
+                    <div className="font-mono text-[10.5px] text-[#8c716d] dark:text-[#9c8480]">
+                      {n.time}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Timestamps */}
+      <div className="px-5 py-3 border-t border-[#f0e5e2] dark:border-[#3d1722] bg-[#fcf9f8] dark:bg-[#1a070c] flex flex-wrap items-center gap-4 text-[11px] text-[#8c716d] dark:text-[#9c8480] shrink-0">
+        <span>Created {lead.createdAt}</span>
+        <span>Last updated {lead.updatedAt}</span>
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-5">
-      {/* Header matching PDF Page 3 */}
+      {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-[#2b0a14] dark:text-white text-balance">
@@ -1953,15 +3002,15 @@ export function SalesDeskPage() {
 
         <button
           type="button"
-          onClick={markAllRead}
+          onClick={() => showToast('Desk queues refreshed')}
           className="h-9 px-3.5 rounded-xl bg-white dark:bg-[#240b13] border border-[#ebdcd9] dark:border-[#4d202b] hover:border-[#960d32] text-xs font-semibold text-[#2b0a14] dark:text-white inline-flex items-center gap-1.5 transition-colors"
         >
-          <FiIcon name="check" size="xs" />
-          <span>Mark all as read</span>
+          <FiIcon name="refresh" size="xs" />
+          <span>Refresh data</span>
         </button>
       </div>
 
-      {/* 5 Priority Queue Selector Tabs */}
+      {/* 5 Priority Queue Selector Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {queues.map((q) => {
           const isActive = q.key === activeQueueKey;
@@ -1971,7 +3020,8 @@ export function SalesDeskPage() {
               type="button"
               onClick={() => {
                 setActiveQueueKey(q.key);
-                if (q.items[0]) setSelectedLeadId(q.items[0].id);
+                setSelectedLeadId(null);
+                resetPanelForms();
               }}
               className={`text-left rounded-xl border px-4 py-3.5 transition-colors ${
                 isActive
@@ -1984,7 +3034,11 @@ export function SalesDeskPage() {
                   <FiIcon
                     name={q.icon}
                     size="xs"
-                    className={isActive ? 'text-[#960d32] dark:text-[#ff9fb0]' : 'text-[#6b524f] dark:text-[#b39a96]'}
+                    className={
+                      isActive
+                        ? 'text-[#960d32] dark:text-[#ff9fb0]'
+                        : 'text-[#6b524f] dark:text-[#b39a96]'
+                    }
                   />
                   <span className="truncate">{q.title}</span>
                 </span>
@@ -2000,322 +3054,119 @@ export function SalesDeskPage() {
         })}
       </div>
 
-      {/* Split-Pane Queue & Live Conversation Workspace (PDF Page 3) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
-        {/* Left Queue Inbox List */}
-        <section className="xl:col-span-7 bg-white dark:bg-[#240b13] rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] flex flex-col overflow-hidden">
-          <div className="px-4 py-3.5 border-b border-[#f0e5e2] dark:border-[#3d1722] flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="font-display font-bold text-[#2b0a14] dark:text-white">
-                {activeQueue.title}
-              </span>
-              <span className="text-[#8c716d] dark:text-[#b39a96]">
-                {activeQueue.items.filter((i) => i.unread).length} unread · {activeQueue.items.length} shown
-              </span>
-            </div>
+      {/* Full-Width Priority Queue */}
+      <section className="bg-white dark:bg-[#240b13] rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] p-4 sm:p-5 space-y-4">
+        <div className="flex items-start justify-between gap-2 px-0.5">
+          <div>
+            <h2 className="font-display text-sm font-bold text-[#2b0a14] dark:text-white flex items-center gap-1.5">
+              <FiIcon name={activeQueue.icon} size="xs" className="text-[#960d32] dark:text-[#ff9fb0]" />
+              <span>{activeQueue.title}</span>
+            </h2>
+            <p className="text-[11px] text-[#8c716d] dark:text-[#b39a96] mt-0.5">
+              {activeQueue.subtitle} · Click any lead to open details from the right.
+            </p>
+          </div>
+          <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#f5ecea] dark:bg-[#36101c] text-[#6b524f] dark:text-[#d9c4c0] tabular-nums shrink-0">
+            {activeQueue.items.length} shown
+          </span>
+        </div>
 
-            <div className="inline-flex bg-[#f5ecea] dark:bg-[#1b070d] p-0.5 rounded-lg text-[11px] font-medium">
-              {(['All', 'WhatsApp', 'Email'] as const).map((ch) => (
-                <button
-                  key={ch}
-                  type="button"
-                  onClick={() => setChannelFilter(ch)}
-                  className={`px-2.5 py-1 rounded-md transition-colors ${
-                    channelFilter === ch
-                      ? 'bg-white dark:bg-[#3d0516] text-[#2b0a14] dark:text-white font-semibold shadow-2xs'
-                      : 'text-[#6b524f] dark:text-[#b39a96]'
+        {activeQueue.items.length === 0 ? (
+          <div className="py-14 text-center text-xs text-[#17603c] dark:text-[#86efac] font-medium">
+            Queue cleared — great job!
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {activeQueue.items.map((item) => {
+              const isSelected = activeLead?.id === item.id;
+              return (
+                <div
+                  key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => selectLead(item.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      selectLead(item.id);
+                    }
+                  }}
+                  className={`rounded-xl border p-4 transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                    isSelected
+                      ? 'border-[#960d32] dark:border-[#ff8ea3] bg-[#fdf2f4]/70 dark:bg-[#36101c]/70 ring-1 ring-[#960d32]/20'
+                      : 'border-[#ebdcd9] dark:border-[#471c28] bg-[#fcf9f8] dark:bg-[#1b070d] hover:border-[#d4a5b0] dark:hover:border-[#78263d]'
                   }`}
                 >
-                  {ch}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex-1 divide-y divide-[#f5ecea] dark:divide-[#36131f]">
-            {visibleItems.length === 0 ? (
-              <div className="py-16 text-center text-xs text-[#17603c] dark:text-[#86efac] font-medium">
-                Queue cleared for this filter
-              </div>
-            ) : (
-              visibleItems.map((item, idx) => {
-                const isSelected = activeLead?.id === item.id;
-                const tone = AVATAR_TONES[idx % AVATAR_TONES.length];
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedLeadId(item.id);
-                      setReplyChannel(item.channel);
-                    }}
-                    className={`w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 transition-colors ${
-                      isSelected
-                        ? 'bg-[#fdf2f4] dark:bg-[#36101c]'
-                        : 'hover:bg-[#fbf5f3]/70 dark:hover:bg-[#2c0d17]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <span
-                        className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${tone.bg} ${tone.text}`}
-                      >
-                        {getInitials(item.name)}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-[#2b0a14] dark:text-white truncate">
-                            {item.name}
-                          </span>
-                          {item.unread && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#960d32] shrink-0" />
-                          )}
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[#2b0a14] dark:text-white truncate">
+                          {item.name}
                         </div>
-                        <p className="text-[11.5px] text-[#6b524f] dark:text-[#b39a96] truncate mt-0.5">
-                          {item.snippet}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      <div className="text-right leading-tight">
-                        <div className="font-mono text-[10.5px] text-[#6b524f] dark:text-[#d9c4c0] tabular-nums">
-                          {item.time}
-                        </div>
-                        <div className="text-[10.5px] text-[#8c716d] dark:text-[#9c8480] mt-0.5">
-                          {item.channel}
+                        <div className="text-[11px] text-[#6b524f] dark:text-[#b39a96] truncate mt-0.5">
+                          {item.company}
                         </div>
                       </div>
-                      <span
-                        className={`font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded-md tabular-nums whitespace-nowrap ${
-                          item.intent === 'high'
-                            ? 'bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac]'
-                            : 'bg-[#f5ecea] dark:bg-[#1b070d] text-[#6b524f] dark:text-[#b39a96]'
-                        }`}
-                      >
-                        {item.score} · {item.intent}
+                      <span className="px-2 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#3d1120] border border-[#f0cbd4] dark:border-[#5c1c2e] text-[10px] font-semibold text-[#960d32] dark:text-[#ffb4c4] shrink-0">
+                        {item.stage}
                       </span>
                     </div>
-                  </button>
-                );
-              })
-            )}
-          </div>
 
-          <div className="px-4 py-3.5 border-t border-[#f0e5e2] dark:border-[#3d1722] bg-[#fbf5f3]/70 dark:bg-[#1a070c] flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs">
-              <div className="font-bold text-[#2b0a14] dark:text-white">
-                {activeQueue.title} cleared? Keep the momentum.
-              </div>
-              <div className="text-[11px] text-[#8c716d] dark:text-[#b39a96]">
-                Up next: Needs Attention · 200 leads
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveQueueKey('attention')}
-              className="h-8 px-3.5 rounded-lg bg-[#960d32] hover:bg-[#7a0a28] text-white text-xs font-semibold transition-colors whitespace-nowrap"
-            >
-              Open queue →
-            </button>
-          </div>
-        </section>
-
-        {/* Right Live Conversation & Reply Pane */}
-        <aside className="xl:col-span-5 bg-white dark:bg-[#240b13] rounded-2xl border border-[#ebdcd9] dark:border-[#4d202b] flex flex-col overflow-hidden">
-          {activeLead ? (
-            <>
-              <div className="px-4 py-3.5 border-b border-[#f0e5e2] dark:border-[#3d1722] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-9 h-9 rounded-full bg-[#fef2db] dark:bg-[#422e0c] text-[#b45309] dark:text-[#fcd34d] flex items-center justify-center text-xs font-bold shrink-0">
-                    {getInitials(activeLead.name)}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-xs font-bold text-[#2b0a14] dark:text-white truncate">
-                        {activeLead.name}
-                      </h2>
-                      <span
-                        className={`font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded tabular-nums shrink-0 ${
-                          activeLead.intent === 'high'
-                            ? 'bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac]'
-                            : 'bg-[#f5ecea] dark:bg-[#1b070d] text-[#6b524f] dark:text-[#b39a96]'
-                        }`}
-                      >
-                        {activeLead.score} · {activeLead.intent}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#8c716d] dark:text-[#b39a96] truncate">
-                      Next: {activeLead.nextAction}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    aria-label={`Call ${activeLead.name}`}
-                    onClick={() => showToast(`Calling ${activeLead.name}`)}
-                    className="w-8 h-8 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] text-[#6b524f] dark:text-[#d9c4c0] hover:border-[#960d32] flex items-center justify-center"
-                  >
-                    <FiIcon name="phone-flip" size="xs" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Inspect lead metrics"
-                    onClick={() =>
-                      openCardDetail({
-                        title: activeLead.name,
-                        subtitle: `Sales Desk · ${activeQueue.title}`,
-                        badge: `${activeLead.score} · ${activeLead.intent}`,
-                        badgeTone: activeLead.intent === 'high' ? 'green' : 'neutral',
-                        icon: 'comment',
-                        metricValue: activeLead.score,
-                        metricCaption: 'Lead intent score (out of 100)',
-                        fields: [
-                          { label: 'Channel', value: activeLead.channel, tone: 'default' },
-                          { label: 'Intent Score', value: activeLead.score, tone: 'green' },
-                          { label: 'Remaining Score', value: Math.max(0, 100 - activeLead.score), tone: 'mono' },
-                          { label: 'Next Action', value: activeLead.nextAction, tone: 'brand' },
-                        ],
-                        chartData: [
-                          { name: 'Intent Signal', value: activeLead.score, color: '#10b981' },
-                          { name: 'Headroom', value: Math.max(0, 100 - activeLead.score), color: '#d9c4c0' },
-                        ],
-                      })
-                    }
-                    className="w-8 h-8 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] text-[#6b524f] dark:text-[#d9c4c0] hover:border-[#960d32] flex items-center justify-center"
-                  >
-                    <FiIcon name="info" size="xs" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Conversation Thread */}
-              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#fcf9f8] dark:bg-[#19060c] min-h-[240px]">
-                <div className="text-center text-[10.5px] font-mono text-[#8c716d] dark:text-[#9c8480]">
-                  TODAY
-                </div>
-                {activeLead.messages.map((msg) => (
-                  <div key={msg.id} className="space-y-2">
-                    {msg.isNew && (
-                      <div className="flex items-center gap-2 text-[10.5px] font-semibold text-[#960d32] dark:text-[#ff9fb0]">
-                        <span className="flex-1 h-px bg-[#f5c2cd] dark:bg-[#5c1c2e]" />
-                        <span>New message</span>
-                        <span className="flex-1 h-px bg-[#f5c2cd] dark:bg-[#5c1c2e]" />
+                    <div className="space-y-0.5 text-[11px]">
+                      <div className="font-semibold text-[#960d32] dark:text-[#ff9fb0]">
+                        {item.statusLabel}
                       </div>
-                    )}
-                    <div
-                      className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
-                        msg.sender === 'you'
-                          ? 'ml-auto bg-[#960d32] text-white rounded-br-sm'
-                          : 'bg-white dark:bg-[#2a0d17] border border-[#ebdcd9] dark:border-[#471c28] text-[#2b0a14] dark:text-[#f0e4e2] rounded-bl-sm'
-                      }`}
-                    >
-                      {msg.text}
-                    </div>
-                    <div
-                      className={`text-[10px] font-mono text-[#8c716d] dark:text-[#9c8480] ${
-                        msg.sender === 'you' ? 'text-right' : 'text-left'
-                      }`}
-                    >
-                      {msg.time}
-                      {msg.sender === 'you' ? ' · You' : ''}
+                      <div className="text-[#4d3634] dark:text-[#d9c4c0] truncate">
+                        {item.nextAction}
+                      </div>
                     </div>
                   </div>
-                ))}
-              </div>
 
-              {/* Quick Replies + Composer */}
-              <div className="px-4 py-3.5 border-t border-[#f0e5e2] dark:border-[#3d1722] space-y-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {['Send meeting link', 'Confirm 11 am', 'Suggest another time'].map((qr) => (
-                    <button
-                      key={qr}
-                      type="button"
-                      onClick={() => handleSendReply(qr)}
-                      className="px-2.5 py-1 rounded-full border border-[#f5c2cd] dark:border-[#5c1c2e] bg-[#fdf2f4] dark:bg-[#36101c] text-[11px] font-semibold text-[#960d32] dark:text-[#ff9fb0] hover:bg-[#960d32] hover:text-white transition-colors"
-                    >
-                      {qr}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-2 text-[11px]">
-                  <span className="text-[#8c716d] dark:text-[#b39a96]">Reply via</span>
-                  <div className="inline-flex bg-[#f5ecea] dark:bg-[#1b070d] p-0.5 rounded-lg">
-                    {(['WhatsApp', 'Email'] as const).map((ch) => (
+                  <div
+                    className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#f0e5e2] dark:border-[#3d1722]"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {(['Snooze 2d', 'To nurture', 'Won', 'Lost'] as const).map((act) => (
                       <button
-                        key={ch}
+                        key={act}
                         type="button"
-                        onClick={() => setReplyChannel(ch)}
-                        className={`px-2.5 py-0.5 rounded-md font-semibold transition-colors ${
-                          replyChannel === ch
-                            ? 'bg-white dark:bg-[#3d0516] text-[#2b0a14] dark:text-white shadow-2xs'
-                            : 'text-[#6b524f] dark:text-[#b39a96]'
+                        onClick={() => handleAction(activeQueueKey, item.id, item.name, act)}
+                        className={`h-7 px-2.5 rounded-full border text-[11px] font-medium transition-colors ${
+                          act === 'Won'
+                            ? 'border-[#b9e1ca] dark:border-[#24593b] bg-[#e3f4ea]/60 dark:bg-[#173624]/60 text-[#17603c] dark:text-[#86efac] hover:bg-[#1f7a4d] hover:text-white'
+                            : act === 'Lost'
+                            ? 'border-[#f3c2bd] dark:border-[#6e2424] bg-[#fde8e6]/60 dark:bg-[#331012]/60 text-[#b42318] dark:text-[#fca5a5] hover:bg-[#b42318] hover:text-white'
+                            : 'border-[#dfd0cc] dark:border-[#4d202b] bg-white dark:bg-[#240b13] text-[#4d3634] dark:text-[#e6d5d2] hover:border-[#960d32] hover:text-[#960d32] dark:hover:text-[#ff9fb0]'
                         }`}
                       >
-                        {ch}
+                        {act}
                       </button>
                     ))}
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
-                <textarea
-                  rows={2}
-                  value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
-                  placeholder={`Reply to ${activeLead.name} on ${replyChannel}...`}
-                  className="w-full p-2.5 rounded-xl bg-[#fbf5f3] dark:bg-[#1b070d] border border-[#ebdcd9] dark:border-[#471c28] text-xs text-[#2b0a14] dark:text-white placeholder:text-[#8c716d] focus:outline-none focus:ring-2 focus:ring-[#e0506f]/40 resize-none"
-                />
-
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => showToast('Templates opened')}
-                      className="h-8 px-2.5 rounded-lg border border-[#ebdcd9] dark:border-[#471c28] text-[11px] font-medium text-[#4d3634] dark:text-[#d9c4c0] hover:border-[#960d32]"
-                    >
-                      Templates
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleSendReply()}
-                    disabled={!replyText.trim()}
-                    className="h-8 px-3.5 rounded-lg bg-[#960d32] hover:bg-[#7a0a28] disabled:opacity-45 text-white text-xs font-semibold transition-colors"
-                  >
-                    Send reply →
-                  </button>
-                </div>
-
-                <div className="pt-2.5 border-t border-[#f0e5e2] dark:border-[#3d1722] flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span className="text-[#8c716d] dark:text-[#b39a96] mr-1">Then</span>
-                  {['Snooze 2d', 'To nurture', 'Won', 'Lost'].map((act) => (
-                    <button
-                      key={act}
-                      type="button"
-                      onClick={() => handleAction(activeQueueKey, activeLead.id, activeLead.name, act)}
-                      className={`px-2.5 py-1 rounded-lg border font-semibold transition-colors ${
-                        act === 'Won'
-                          ? 'border-[#1f7a4d]/30 bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac]'
-                          : act === 'Lost'
-                          ? 'border-[#eb93a6] dark:border-[#7a2323] bg-[#fde8e6] dark:bg-[#331012] text-[#b42318] dark:text-[#fca5a5]'
-                          : 'border-[#ebdcd9] dark:border-[#471c28] bg-white dark:bg-[#1b070d] text-[#2b0a14] dark:text-white hover:border-[#960d32]'
-                      }`}
-                    >
-                      {act}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="flex-1 flex items-center justify-center p-10 text-xs text-[#8c716d]">
-              Select a conversation to view and reply.
-            </div>
-          )}
-        </aside>
-      </div>
+      {/* Right-Side Lead Detail Slide-over Drawer — 80% width on desktop, full width on mobile */}
+      {activeLead && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLead.name}
+        >
+          <div
+            className="card-detail-backdrop fixed inset-0 bg-[#1b070d]/45 dark:bg-black/60 backdrop-blur-[1.5px]"
+            onClick={() => setSelectedLeadId(null)}
+          />
+          <aside className="drawer-slide-in relative z-10 h-[100dvh] w-full sm:w-[92vw] lg:w-[85vw] xl:w-[80vw] flex flex-col bg-white dark:bg-[#1f0810] border-l border-[#ebdcd9] dark:border-[#4d202b] shadow-2xl overflow-hidden">
+            {renderDetailPanel(activeLead)}
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
@@ -2323,7 +3174,13 @@ export function SalesDeskPage() {
 
 export function SalesListsPage() {
   const { showToast } = useAdmin();
-  const [lists, setLists] = useState<Array<{ id: string; name: string; contacts: number; created: string }>>([]);
+  const [lists, setLists] = useState<Array<{ id: string; name: string; contacts: number; created: string }>>([
+    { id: 'ls-1', name: 'Pune Career Coaches Q4', contacts: 142, created: '19 Dec 2026' },
+    { id: 'ls-2', name: 'Nagpur Tech Mentors', contacts: 88, created: '16 Dec 2026' },
+    { id: 'ls-3', name: 'Dormant Hosts (30d+ Inactive)', contacts: 64, created: '12 Dec 2026' },
+    { id: 'ls-4', name: 'Digital Product Creators', contacts: 215, created: '08 Dec 2026' },
+    { id: 'ls-5', name: 'LinkedIn Inbound Leads', contacts: 109, created: '03 Dec 2026' },
+  ]);
   const [creating, setCreating] = useState(false);
   const [listName, setListName] = useState('');
   const [audience, setAudience] = useState('Leads & Prospects');

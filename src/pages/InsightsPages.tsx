@@ -189,17 +189,21 @@ export function MarketingPage() {
           className="bg-[#fdf2f4] dark:bg-[#2a0c15] rounded-xl border border-[#f5c2cd] dark:border-[#5c0820] hover:border-[#960d32] p-4 flex flex-col justify-between cursor-pointer transition-colors"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#7a0a28] dark:text-[#ff9fb0] inline-flex items-center gap-2">
-                <FiIcon name="indian-rupee-sign" size="xs" className="text-[#960d32] dark:text-[#ff9fb0]" />
-                <span>Platform Revenue</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#7a0a28] dark:text-[#ff9fb0]">
+                Platform Revenue
               </span>
               <span className="font-mono text-[11px] font-semibold text-[#17603c] dark:text-[#86efac] tabular-nums">
                 ₹0.08 last 30d
               </span>
             </div>
-            <div className="mt-1.5 font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
-              <AnimatedNumber value="₹0.08" />
+            <div className="mt-2 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-white dark:bg-[#3d0516] border border-[#f5c2cd] dark:border-[#5c0820] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                <FiIcon name="indian-rupee-sign" size="xs" />
+              </span>
+              <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                <AnimatedNumber value="₹0.08" />
+              </span>
             </div>
           </div>
 
@@ -244,20 +248,24 @@ export function MarketingPage() {
           className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] hover:border-[#960d32] p-4 flex flex-col justify-between cursor-pointer transition-colors"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0] inline-flex items-center gap-2">
-                <FiIcon name="credit-card" size="xs" className="text-[#960d32] dark:text-[#ff9fb0]" />
-                <span>Booking → Paid</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0]">
+                Booking → Paid
               </span>
               <span className="font-mono text-[11px] font-semibold text-[#17603c] dark:text-[#86efac] tabular-nums">
                 8 of 15 created
               </span>
             </div>
-            <div className="mt-1.5 flex items-baseline justify-between">
-              <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
-                <AnimatedNumber value="53.3%" />
-              </span>
-              <span className="font-mono text-xs text-[#6b524f] dark:text-[#b39a96] tabular-nums">
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-lg bg-[#fdf2f4] dark:bg-[#3d0516] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                  <FiIcon name="credit-card" size="xs" />
+                </span>
+                <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                  <AnimatedNumber value="53.3%" />
+                </span>
+              </div>
+              <span className="font-mono text-xs text-[#6b524f] dark:text-[#b39a96] tabular-nums shrink-0">
                 Paid: <AnimatedNumber value={8} />
               </span>
             </div>
@@ -299,20 +307,24 @@ export function MarketingPage() {
           className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] hover:border-[#960d32] p-4 flex flex-col justify-between cursor-pointer transition-colors"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0] inline-flex items-center gap-2">
-                <FiIcon name="users" size="xs" className="text-[#960d32] dark:text-[#ff9fb0]" />
-                <span>Hosts &amp; Supply</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#6b524f] dark:text-[#d9c4c0]">
+                Hosts &amp; Supply
               </span>
               <span className="font-mono text-[11px] font-semibold text-[#17603c] dark:text-[#86efac] tabular-nums">
                 +8 last 30d · 10 guests
               </span>
             </div>
-            <div className="mt-1.5 flex items-baseline justify-between">
-              <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
-                <AnimatedNumber value={hosts.length} />
-              </span>
-              <span className="font-mono text-xs font-semibold text-[#960d32] dark:text-[#ff9fb0] tabular-nums">
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-lg bg-[#fdf2f4] dark:bg-[#3d0516] text-[#960d32] dark:text-[#ff9fb0] flex items-center justify-center shrink-0">
+                  <FiIcon name="users" size="xs" />
+                </span>
+                <span className="font-mono text-2xl font-bold text-[#2b0a14] dark:text-white tabular-nums">
+                  <AnimatedNumber value={hosts.length} />
+                </span>
+              </div>
+              <span className="font-mono text-xs font-semibold text-[#960d32] dark:text-[#ff9fb0] tabular-nums shrink-0">
                 Activation: 7.7%
               </span>
             </div>

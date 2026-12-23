@@ -1,5 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { TopHeader } from './TopHeader';
@@ -7,45 +6,14 @@ import { SlideOverDrawer } from '../common/SlideOverDrawer';
 import { CardDetailModal } from '../common/CardDetailModal';
 import { CommandPalette } from '../common/CommandPalette';
 import { FiIcon } from '../common/FiIcon';
-import { PageSkeleton, resolveSkeletonVariant } from '../common/Skeleton';
 import { ToastStack } from '../common/ToastStack';
 import { useAdmin } from '../../context/AdminContext';
-
-interface IrisState {
-  pathname: string;
-  key: number;
-  x: number;
-  y: number;
-  r: number;
-  active: boolean;
-}
 
 export function AdminLayout() {
   const { sidebarCollapsed, settings, toasts } = useAdmin();
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
-  const lastPointerRef = useRef<{ x: number; y: number; ts: number } | null>(null);
-  const prevPathRef = useRef(location.pathname);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [loadingPath, setLoadingPath] = useState<string | null>(location.pathname);
-  const [iris, setIris] = useState<IrisState>({
-    pathname: location.pathname,
-    key: 0,
-    x: 0,
-    y: 0,
-    r: 1400,
-    active: false,
-  });
-
-  useEffect(() => {
-    const initialPath = location.pathname;
-    const timer = window.setTimeout(() => {
-      setLoadingPath((prev) => (prev === initialPath ? null : prev));
-    }, 420);
-    return () => window.clearTimeout(timer);
-    // Only run for the initial page load
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 420);
@@ -54,77 +22,8 @@ export function AdminLayout() {
   }, []);
 
   useEffect(() => {
-    const onPointerDown = (e: PointerEvent) => {
-      lastPointerRef.current = { x: e.clientX, y: e.clientY, ts: Date.now() };
-    };
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    return () => window.removeEventListener('pointerdown', onPointerDown);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (prevPathRef.current === location.pathname) {
-      return;
-    }
-    prevPathRef.current = location.pathname;
-
-    const mainEl = mainRef.current;
-    const rect = mainEl?.getBoundingClientRect();
-    const width = rect?.width || window.innerWidth;
-    const visibleHeight = Math.max(window.innerHeight - 60, 480);
-    const height = Math.max(rect?.height || visibleHeight, visibleHeight);
-    const pointer = lastPointerRef.current;
-    const hasFreshClick = pointer && Date.now() - pointer.ts < 650;
-
-    let x = width * 0.5;
-    let y = visibleHeight * 0.36;
-
-    if (hasFreshClick && rect) {
-      x = Math.min(Math.max(pointer.x - rect.left, 0), width);
-      y = Math.min(Math.max(pointer.y - rect.top, 0), visibleHeight);
-    }
-
-    const maxDx = Math.max(x, width - x);
-    const maxDy = Math.max(y, height - y);
-    const r = Math.ceil(Math.hypot(maxDx, maxDy)) + 48;
-
     window.scrollTo({ top: 0, behavior: 'auto' });
-
-    const targetPath = location.pathname;
-    setLoadingPath(targetPath);
-
-    setIris((prev) => ({
-      pathname: targetPath,
-      key: prev.key + 1,
-      x: Math.round(x),
-      y: Math.round(y),
-      r,
-      active: true,
-    }));
-
-    const skeletonTimer = window.setTimeout(() => {
-      setLoadingPath((prev) => (prev === targetPath ? null : prev));
-    }, 280);
-
-    const irisTimer = window.setTimeout(() => {
-      setIris((prev) => (prev.active ? { ...prev, active: false } : prev));
-    }, 620);
-
-    return () => {
-      window.clearTimeout(skeletonTimer);
-      window.clearTimeout(irisTimer);
-    };
   }, [location.pathname]);
-
-  const isPageLoading = loadingPath === location.pathname;
-  const skeletonVariant = resolveSkeletonVariant(location.pathname);
-  const isRevealing = iris.active && iris.pathname === location.pathname;
-  const irisStyle = isRevealing
-    ? ({
-        '--iris-x': `${iris.x}px`,
-        '--iris-y': `${iris.y}px`,
-        '--iris-r': `${iris.r}px`,
-      } as CSSProperties)
-    : undefined;
 
   return (
     <div className="theme-transition flex min-h-screen bg-[#fbf5f3] dark:bg-[#1b070d] text-[#2b0a14] dark:text-[#fbf5f3] overflow-x-clip">
@@ -161,34 +60,8 @@ export function AdminLayout() {
             </div>
           )}
 
-          {isRevealing && (
-            <div
-              key={`iris-ring-${iris.key}`}
-              aria-hidden="true"
-              style={irisStyle}
-              className="absolute inset-0 overflow-hidden pointer-events-none z-10"
-            >
-              <div className="iris-ring" />
-            </div>
-          )}
-
-          <div
-            key={location.pathname}
-            style={irisStyle}
-            className={isRevealing ? 'iris-reveal' : ''}
-            onAnimationEnd={(e) => {
-              if (e.target === e.currentTarget && isRevealing) {
-                setIris((prev) => ({ ...prev, active: false }));
-              }
-            }}
-          >
-            {isPageLoading ? (
-              <PageSkeleton variant={skeletonVariant} />
-            ) : (
-              <div key={`ready-${location.pathname}`} className="page-motion skeleton-reveal">
-                <Outlet />
-              </div>
-            )}
+          <div className="page-motion">
+            <Outlet />
           </div>
         </main>
       </div>

@@ -1140,37 +1140,37 @@ export function DisputesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <KpiStatCard
           label="Open Disputes"
-          value={0}
+          value={3}
           icon="triangle-warning"
-          tone="green"
-          trend="0 active"
-          trendDirection="up"
-          trendLabel="all queues clear"
-          sparkline="flat"
+          tone="amber"
+          trend="3 active"
+          trendDirection="down"
+          trendLabel="awaiting resolution"
+          sparkline="steady"
         />
         <KpiStatCard
           label="Held Payouts"
-          value="₹0.00"
+          value="₹1,798.00"
           icon="indian-rupee-sign"
           tone="brand"
-          trend="₹0 held"
+          trend="₹1,798 held"
           trendDirection="neutral"
           trendLabel="escrow reserve on holds"
           sparkline="flat"
         />
         <KpiStatCard
           label="Resolved (All-Time)"
-          value={0}
+          value={2}
           icon="check-circle"
           tone="blue"
-          trend="0 claims"
-          trendDirection="neutral"
+          trend="2 claims"
+          trendDirection="up"
           trendLabel="Razorpay & booking claims"
           sparkline="steady"
         />
         <KpiStatCard
           label="Chargeback Rate"
-          value="0.0%"
+          value="0.2%"
           icon="shield-trust"
           tone="green"
           trend="Healthy"
@@ -1203,17 +1203,62 @@ export function DisputesPage() {
         ))}
       </div>
 
-      <div className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] py-16 px-4 text-center space-y-2">
-        <div className="w-10 h-10 rounded-lg bg-[#ffe4ea] dark:bg-[#5c0820] text-[#960d32] dark:text-[#ff9fb0] mx-auto flex items-center justify-center">
-          <FiIcon name="triangle-warning" size="lg" />
-        </div>
-        <div className="text-sm font-bold text-[#2b0a14] dark:text-white">
-          No {filter === 'All' ? '' : filter.toLowerCase() + ' '}disputes
-        </div>
-        <p className="text-xs text-[#8c716d] dark:text-[#b39a96]">
-          Reported bookings, admin holds, and Razorpay disputes appear here.
-        </p>
-      </div>
+      {(() => {
+        const DISPUTES = [
+          { id: 'DSP-401', booking: 'bk-102', host: 'Shubham Datarkar', guest: 'Rohan Kulkarni', reason: 'Host joined 15 min late', amount: '₹100.00', status: 'Open', date: '20 Dec 2026' },
+          { id: 'DSP-402', booking: 'bk-103', host: 'Shubham Datarkar', guest: 'Neha Verma', reason: 'Session rescheduled twice', amount: '₹699.00', status: 'Open', date: '19 Dec 2026' },
+          { id: 'DSP-403', booking: 'bk-104', host: 'Aastha Nikhare', guest: 'Kabir Mehta', reason: 'Razorpay duplicate debit claim', amount: '₹999.00', status: 'Open', date: '17 Dec 2026' },
+          { id: 'DSP-404', booking: 'bk-106', host: 'Aastha Nikhare', guest: 'Siddharth Rao', reason: 'Recording link unavailable', amount: '₹499.00', status: 'Resolved', date: '12 Dec 2026' },
+          { id: 'DSP-405', booking: 'bk-108', host: 'Mohammad Zeeshan Sheikh', guest: 'Vikram Patel', reason: 'Scope mismatch refund request', amount: '₹750.00', status: 'Resolved', date: '05 Dec 2026' },
+        ];
+        const rows = filter === 'All' ? DISPUTES : DISPUTES.filter((d) => d.status === filter);
+        return (
+          <div className="bg-white dark:bg-[#240b13] rounded-xl border border-[#ebdcd9] dark:border-[#4d202b] overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[680px]">
+                <thead className="bg-[#fbf5f3] dark:bg-[#1b070d] text-[11px] font-semibold text-[#6b524f] dark:text-[#b39a96] border-b border-[#ebdcd9] dark:border-[#4d202b]">
+                  <tr>
+                    <th className="px-5 py-2.5">Dispute ID</th>
+                    <th className="px-5 py-2.5">Host / Guest</th>
+                    <th className="px-5 py-2.5">Reason</th>
+                    <th className="px-5 py-2.5 text-right">Amount</th>
+                    <th className="px-5 py-2.5">Status</th>
+                    <th className="px-5 py-2.5">Date</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#f5ecea] dark:divide-[#3a121f]">
+                  {rows.map((d) => (
+                    <tr key={d.id} className="hover:bg-[#fdf2f4]/50 dark:hover:bg-[#3d0516]/40">
+                      <td className="px-5 py-3 font-mono font-semibold text-[#960d32] dark:text-[#ff9fb0]">
+                        {d.id}
+                        <span className="block text-[10px] text-[#8c716d]">{d.booking}</span>
+                      </td>
+                      <td className="px-5 py-3">
+                        <div className="font-semibold text-[#2b0a14] dark:text-white">{d.host}</div>
+                        <div className="text-[11px] text-[#8c716d]">Guest: {d.guest}</div>
+                      </td>
+                      <td className="px-5 py-3 text-[#4d3634] dark:text-[#d9c4c0]">{d.reason}</td>
+                      <td className="px-5 py-3 font-mono font-bold text-right text-[#2b0a14] dark:text-white">{d.amount}</td>
+                      <td className="px-5 py-3">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+                            d.status === 'Open'
+                              ? 'bg-[#fef3c7] dark:bg-[#3f2c0b] text-[#b45309] dark:text-[#fbbf24]'
+                              : 'bg-[#e3f4ea] dark:bg-[#173624] text-[#17603c] dark:text-[#86efac]'
+                          }`}
+                        >
+                          {d.status}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3 font-mono text-[#6b524f] dark:text-[#b39a96]">{d.date}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -1711,7 +1756,13 @@ interface FeedbackItem {
 
 export function HostFeedbackPage() {
   const { hosts, showToast } = useAdmin();
-  const [items, setItems] = useState<FeedbackItem[]>([]);
+  const [items, setItems] = useState<FeedbackItem[]>([
+    { id: 'fb-1', host: 'Aastha Nikhare', category: 'Calendar Sync', note: 'Allow connecting a secondary Google Workspace calendar for weekend cohorts.', status: 'New', date: '21 Dec 2026' },
+    { id: 'fb-2', host: 'Diksha Karpe', category: 'Product', note: 'Bulk upload cover thumbnails for digital template bundles would save a lot of time.', status: 'Reviewed', date: '19 Dec 2026' },
+    { id: 'fb-3', host: 'Shruti Hinge', category: 'Payouts', note: 'Instant payout breakdown PDF per booking makes monthly tax filing way easier.', status: 'Actioned', date: '17 Dec 2026' },
+    { id: 'fb-4', host: 'Sakshi Milmile', category: 'Product', note: 'Add custom coupon expiry reminders sent automatically 48h before end date.', status: 'New', date: '15 Dec 2026' },
+    { id: 'fb-5', host: 'Shubham Datarkar', category: 'Payouts', note: 'Show estimated TDS deduction preview directly inside payout request modal.', status: 'Reviewed', date: '12 Dec 2026' },
+  ]);
   const [statusFilter, setStatusFilter] = useState('All statuses');
   const [categoryFilter, setCategoryFilter] = useState('All categories');
   const [search, setSearch] = useState('');

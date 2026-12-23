@@ -51,6 +51,18 @@ import {
   TithiSupportPage,
 } from './pages/SupportSystemPages';
 import { SettingsPage } from './pages/SettingsPage';
+import { FeatureStatusPage } from './pages/FeatureStatusPage';
+import { GuestSearchPage, ProfessionsPage } from './pages/OperationsAdminPages';
+import { StaffRolesPage } from './pages/StaffRolesPage';
+import { GstPage } from './pages/GstPages';
+import { CampaignsPage } from './pages/CampaignsPage';
+import { SeoGeoPage } from './pages/SeoGeoPages';
+import {
+  BlockedIpsPage,
+  BlogCommentsPage,
+  ReservedSlugsPage,
+  TestimonialsPage,
+} from './pages/ContentSecurityPages';
 
 export default function App() {
   return (
@@ -66,11 +78,19 @@ export default function App() {
             <Route path="/pending-actions" element={<PendingActionsPage />} />
             <Route path="/marketing" element={<MarketingPage />} />
             <Route path="/activation" element={<HostActivationPage />} />
+            <Route path="/features" element={<FeatureStatusPage />} />
 
             {/* Operations */}
             <Route path="/operations/bookings" element={<OperationsBookingsPage />} />
             <Route path="/operations/services" element={<ServicesPage />} />
             <Route path="/operations/categories" element={<ServiceCategoriesPage />} />
+            <Route path="/operations/professions" element={<ProfessionsPage />} />
+            <Route path="/operations/search" element={<GuestSearchPage section="overview" />} />
+            <Route path="/operations/search/queries" element={<GuestSearchPage section="queries" />} />
+            <Route path="/operations/search/listings" element={<GuestSearchPage section="listings" />} />
+            <Route path="/operations/search/try" element={<GuestSearchPage section="try" />} />
+            <Route path="/operations/search/pins" element={<GuestSearchPage section="pins" />} />
+            <Route path="/operations/search/hidden" element={<GuestSearchPage section="hidden" />} />
 
             {/* People */}
             <Route path="/people/hosts/all" element={<PeopleHostsPage mode="all" />} />
@@ -82,12 +102,23 @@ export default function App() {
             <Route path="/people/kyc/rejected" element={<PeopleKycPage mode="rejected" />} />
             <Route path="/people/host-360" element={<Host360Page />} />
             <Route path="/people/guest-360" element={<Guest360Page />} />
+            <Route path="/people/staff" element={<StaffRolesPage />} />
 
             {/* Money */}
             <Route path="/money/finance" element={<FinanceDashboardPage />} />
             <Route path="/money/payouts" element={<PayoutsPage />} />
             <Route path="/money/ledger" element={<LedgerPage />} />
             <Route path="/money/journal" element={<JournalPage />} />
+            <Route path="/money/gst" element={<GstPage section="overview" />} />
+            <Route path="/money/gst/issues" element={<GstPage section="issues" />} />
+            <Route path="/money/gst/settings" element={<GstPage section="settings" />} />
+            <Route path="/money/gst/returns" element={<GstPage section="returns" />} />
+            <Route path="/money/gst/reconciliation" element={<GstPage section="reconciliation" />} />
+            <Route path="/money/gst/itc" element={<GstPage section="itc" />} />
+            <Route path="/money/gst/invoices" element={<GstPage section="invoices" />} />
+            <Route path="/money/gst/transactions" element={<GstPage section="transactions" />} />
+            <Route path="/money/gst/reports" element={<GstPage section="reports" />} />
+            <Route path="/money/gst/exports" element={<GstPage section="exports" />} />
             <Route path="/money/plans" element={<SubscriptionPlansPage />} />
 
             {/* Sales */}
@@ -105,11 +136,30 @@ export default function App() {
             <Route path="/sales/reports" element={<SalesReportsPage />} />
 
             {/* Marketing */}
+            <Route path="/marketing/campaigns" element={<CampaignsPage />} />
             <Route path="/marketing/cold-sequences" element={<ColdSequencesPage />} />
             <Route path="/marketing/lifecycle-sequences" element={<LifecycleSequencesPage />} />
             <Route path="/marketing/templates" element={<TemplatesPage />} />
             <Route path="/marketing/notifications" element={<NotificationsSettingsPage />} />
             <Route path="/marketing/badges" element={<BadgesPage />} />
+
+            {/* SEO & GEO */}
+            <Route path="/seo" element={<SeoGeoPage section="dashboard" />} />
+            <Route path="/seo/services" element={<SeoGeoPage section="services" />} />
+            <Route path="/seo/profiles" element={<SeoGeoPage section="profiles" />} />
+            <Route path="/seo/products" element={<SeoGeoPage section="products" />} />
+            <Route path="/seo/courses" element={<SeoGeoPage section="courses" />} />
+            <Route path="/seo/memberships" element={<SeoGeoPage section="memberships" />} />
+            <Route path="/seo/blogs" element={<SeoGeoPage section="blogs" />} />
+            <Route path="/seo/pages" element={<SeoGeoPage section="pages" />} />
+            <Route path="/seo/network" element={<SeoGeoPage section="network" />} />
+            <Route path="/seo/issues" element={<SeoGeoPage section="issues" />} />
+            <Route path="/seo/fixes" element={<SeoGeoPage section="fixes" />} />
+            <Route path="/seo/search-console" element={<SeoGeoPage section="search-console" />} />
+
+            {/* Content */}
+            <Route path="/content/testimonials" element={<TestimonialsPage />} />
+            <Route path="/content/blogs" element={<BlogCommentsPage />} />
 
             {/* Support */}
             <Route path="/support/inbox" element={<SupportInboxPage />} />
@@ -121,6 +171,8 @@ export default function App() {
 
             {/* System */}
             <Route path="/system/settings" element={<SettingsPage />} />
+            <Route path="/system/blocked-ips" element={<BlockedIpsPage />} />
+            <Route path="/system/reserved" element={<ReservedSlugsPage />} />
             <Route path="/system/audit" element={<AuditLogsPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />

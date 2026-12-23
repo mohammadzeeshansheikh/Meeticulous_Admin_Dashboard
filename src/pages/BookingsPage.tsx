@@ -169,10 +169,9 @@ export function BookingsPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#6b524f] dark:text-[#d9c4c0] min-w-0">
-                      <FiIcon name={item.icon} size="xs" className={item.textClass} />
-                      <span className="truncate">{item.label}</span>
-                    </div>
+                    <span className="text-[11px] font-medium text-[#6b524f] dark:text-[#d9c4c0] truncate">
+                      {item.label}
+                    </span>
                     <DetailsTrigger
                       label="Info"
                       onClick={() =>
@@ -197,8 +196,13 @@ export function BookingsPage() {
                       }
                     />
                   </div>
-                  <div className={`mt-1 font-mono text-xl font-bold tabular-nums ${item.textClass}`}>
-                    <AnimatedNumber value={item.count} />
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-md bg-white/80 dark:bg-[#2a0c15] border border-[#ebdcd9]/80 dark:border-[#4d202b] flex items-center justify-center shrink-0">
+                      <FiIcon name={item.icon} size="xs" className={item.textClass} />
+                    </span>
+                    <div className={`font-mono text-xl font-bold tabular-nums ${item.textClass}`}>
+                      <AnimatedNumber value={item.count} />
+                    </div>
                   </div>
                 </div>
               );

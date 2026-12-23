@@ -160,30 +160,10 @@ export function KpiStatCard({
           : 'bg-white dark:bg-[#240b13] border-[#ebdcd9] dark:border-[#4d202b]'
       } ${isClickable ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#e0506f]/40' : ''} ${className}`}
     >
-      {/* Top: Studio Photo Emblem (or Icon Fallback) + Label to the Right + Interactive Info Button */}
-      <div className="flex items-center justify-between gap-2 sm:gap-2.5">
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          {showImage ? (
-            <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fbf5f3] dark:bg-[#1b070d] shrink-0 block shadow-2xs">
-              <img
-                src={resolvedImage}
-                alt={`${label} emblem`}
-                referrerPolicy="no-referrer"
-                onError={() => setImgFailed(true)}
-                className="w-full h-full object-cover"
-              />
-            </span>
-          ) : (
-            <span
-              className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${style.iconBg} ${style.iconText}`}
-            >
-              <FiIcon name={icon} size="md" />
-            </span>
-          )}
-
-          <div className="text-[12.5px] sm:text-[13px] font-medium text-[#6b524f] dark:text-[#b39a96] leading-snug truncate">
-            {label}
-          </div>
+      {/* Top: Label + Badge / Interactive Info Button */}
+      <div className="flex items-start justify-between gap-2 sm:gap-2.5">
+        <div className="text-[12.5px] sm:text-[13px] font-medium text-[#6b524f] dark:text-[#b39a96] leading-snug min-w-0 truncate pt-0.5">
+          {label}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -249,12 +229,32 @@ export function KpiStatCard({
         </div>
       </div>
 
-      {/* Big Bold Metric + Trend / Comparison Row */}
-      <div className="mt-3 sm:mt-4">
-        <div
-          className={`font-display text-2xl sm:text-[30px] font-bold tracking-tight leading-none tabular-nums text-[#2b0a14] dark:text-white ${valueClassName}`}
-        >
-          <AnimatedNumber value={value} />
+      {/* Middle: Studio Photo Emblem (or Icon) + Metric Value Side-by-Side, Trend Below */}
+      <div className="mt-2.5 sm:mt-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          {showImage ? (
+            <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-[#ebdcd9] dark:border-[#4d202b] bg-[#fbf5f3] dark:bg-[#1b070d] shrink-0 block shadow-2xs">
+              <img
+                src={resolvedImage}
+                alt={`${label} emblem`}
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+                className="w-full h-full object-cover"
+              />
+            </span>
+          ) : (
+            <span
+              className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${style.iconBg} ${style.iconText}`}
+            >
+              <FiIcon name={icon} size="md" />
+            </span>
+          )}
+
+          <div
+            className={`min-w-0 font-display text-2xl sm:text-[30px] font-bold tracking-tight leading-none tabular-nums text-[#2b0a14] dark:text-white ${valueClassName}`}
+          >
+            <AnimatedNumber value={value} />
+          </div>
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs leading-snug">

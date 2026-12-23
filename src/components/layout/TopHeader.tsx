@@ -12,9 +12,17 @@ const ROUTE_TITLES: Record<string, string> = {
   '/pending-actions': 'Pending Actions',
   '/marketing': 'Marketing Insights',
   '/activation': 'Host Activation',
+  '/features': 'Feature Status',
   '/operations/bookings': 'Operations · Bookings',
   '/operations/services': 'Operations · Services',
   '/operations/categories': 'Operations · Service Categories',
+  '/operations/professions': 'Operations · Professions',
+  '/operations/search': 'Guest Search · Overview',
+  '/operations/search/queries': 'Guest Search · Searches',
+  '/operations/search/listings': 'Guest Search · Listings',
+  '/operations/search/try': 'Guest Search · Try a Search',
+  '/operations/search/pins': 'Guest Search · Pins',
+  '/operations/search/hidden': 'Guest Search · Hidden',
   '/people/hosts/all': 'Hosts · All Hosts',
   '/people/hosts/pending': 'Hosts · Pending',
   '/people/hosts/active': 'Hosts · Active',
@@ -24,10 +32,21 @@ const ROUTE_TITLES: Record<string, string> = {
   '/people/kyc/rejected': 'KYC · Rejected',
   '/people/host-360': 'People · Host Profiles',
   '/people/guest-360': 'People · Guest Profiles',
+  '/people/staff': 'People · Staff & Roles',
   '/money/finance': 'Finance Dashboard',
   '/money/payouts': 'Finance · Payouts',
   '/money/ledger': 'Finance · Ledger',
   '/money/journal': 'Finance · Journal',
+  '/money/gst': 'GST · Overview',
+  '/money/gst/issues': 'GST · Action Center',
+  '/money/gst/settings': 'GST · General Settings',
+  '/money/gst/returns': 'GST · Returns',
+  '/money/gst/reconciliation': 'GST · Reconciliation',
+  '/money/gst/itc': 'GST · Input Tax Credit',
+  '/money/gst/invoices': 'GST · Invoices',
+  '/money/gst/transactions': 'GST · Transactions',
+  '/money/gst/reports': 'GST · Reports',
+  '/money/gst/exports': 'GST · CA Exports',
   '/money/plans': 'Monetization · Subscription Plans',
   '/sales/leads': 'Sales · Leads',
   '/sales/pipeline': 'Sales · Pipeline',
@@ -41,11 +60,26 @@ const ROUTE_TITLES: Record<string, string> = {
   '/sales/cold-calling/lists': 'Cold Calling · Lists',
   '/sales/cold-calling/reports': 'Cold Calling · Reports',
   '/sales/reports': 'Sales · Reports',
+  '/marketing/campaigns': 'Marketing · Campaigns',
   '/marketing/cold-sequences': 'Marketing · Cold Sequences',
   '/marketing/lifecycle-sequences': 'Marketing · Lifecycle Sequences',
   '/marketing/templates': 'Marketing · Message Templates',
   '/marketing/notifications': 'Messaging · Notification Settings',
   '/marketing/badges': 'Messaging · Badges',
+  '/seo': 'SEO & GEO · Dashboard',
+  '/seo/services': 'SEO & GEO · Services',
+  '/seo/profiles': 'SEO & GEO · Profiles',
+  '/seo/products': 'SEO & GEO · Products',
+  '/seo/courses': 'SEO & GEO · Courses',
+  '/seo/memberships': 'SEO & GEO · Memberships',
+  '/seo/blogs': 'SEO & GEO · Blog',
+  '/seo/pages': 'SEO & GEO · Pages',
+  '/seo/network': 'SEO & GEO · Link Network',
+  '/seo/issues': 'SEO & GEO · Issues',
+  '/seo/fixes': 'SEO & GEO · Fixes',
+  '/seo/search-console': 'SEO & GEO · Search Console',
+  '/content/testimonials': 'Content · Testimonials',
+  '/content/blogs': 'Content · Blog Comments',
   '/support/inbox': 'Support · Inbox',
   '/support/disputes': 'Support · Disputes',
   '/support/reviews': 'Support · Reviews Moderation',
@@ -53,6 +87,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/support/tithi': 'Support · Tithi Support',
   '/support/insights': 'Support · Insights',
   '/system/settings': 'General Settings',
+  '/system/blocked-ips': 'Security · Blocked IPs',
+  '/system/reserved': 'Security · Reserved Slugs',
   '/system/audit': 'System · Audit Logs',
 };
 
@@ -146,10 +182,7 @@ export function TopHeader() {
           <span className="hidden sm:inline text-[#d9c4c0] dark:text-[#6b524f]" aria-hidden="true">
             /
           </span>
-          <span
-            key={location.pathname}
-            className="breadcrumb-swap font-semibold text-[#2b0a14] dark:text-white truncate"
-          >
+          <span className="font-semibold text-[#2b0a14] dark:text-white truncate">
             {currentPageTitle}
           </span>
         </nav>
